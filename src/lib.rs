@@ -118,6 +118,7 @@ struct TickState {
     acc: f64,
     tries: u32,
     finished: bool,
+    dispatch_logged: bool,
 }
 
 impl NativeMod for RealCarNames {
@@ -157,11 +158,7 @@ impl NativeMod for RealCarNames {
             .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
             .collect();
         let n = kept.len();
-        let patched = dispatch::find_and_patch();
-        log(
-            LogLevel::Info,
-            &format!("dispatch: {patched} callout strings patched"),
-        );
+        dispatch::spawn();
         Ok(Self {
             labels,
             kept,
@@ -171,6 +168,7 @@ impl NativeMod for RealCarNames {
                 acc: 0.0,
                 tries: 0,
                 finished: false,
+                dispatch_logged: false,
             }),
         })
     }
@@ -238,7 +236,14 @@ impl NativeMod for RealCarNames {
             }
             st.acc = 0.0;
             self.labels.keep();
-            dispatch::keep();
+            let d = dispatch::status();
+            if d > 0 && !st.dispatch_logged {
+                st.dispatch_logged = true;
+                log(
+                    LogLevel::Info,
+                    &format!("dispatch: {d} callout strings patched"),
+                );
+            }
         }
     }
 

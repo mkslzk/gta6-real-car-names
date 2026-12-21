@@ -13,6 +13,9 @@
 use std::ffi::CString;
 use std::fs;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
+use std::time::Duration;
 
 use crate::labels;
 
@@ -25,6 +28,31 @@ struct Dispatch {
 }
 
 static DISPATCH: Mutex<Option<Dispatch>> = Mutex::new(None);
+static FOUND: AtomicUsize = AtomicUsize::new(0);
+
+/// 0 until the dispatch table was found, then the number of patched strings.
+pub fn status() -> usize {
+    FOUND.load(Ordering::Relaxed)
+}
+
+/// Watches for the dispatch table (it appears some time after the mod loads)
+/// and keeps the strings patched. Runs on its own thread: it only reads and
+/// writes plain memory, no game code, so no TEB is needed.
+pub fn spawn() {
+    thread::spawn(|| {
+        loop {
+            if FOUND.load(Ordering::Relaxed) == 0 {
+                let n = find_and_patch();
+                if n > 0 {
+                    FOUND.store(n, Ordering::Relaxed);
+                }
+            } else {
+                keep();
+            }
+            thread::sleep(Duration::from_millis(1500));
+        }
+    });
+}
 
 fn regions() -> Vec<(usize, usize)> {
     let mut out = Vec::new();
