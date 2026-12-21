@@ -76,10 +76,11 @@ Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-sour
 You can add or change names yourself — no rebuild needed. On first run the script creates
 
 ```
-~/.local/share/PengVIn/mods/real-car-names/scripts/.data/real_car_names.json
+~/.local/share/PengVIn/mods/.pengvin/data/vise/scripts/.data/real_car_names.json
 ```
 
-with `"overrides": {}`. Put your names there, GTA name on the left, real name on the right:
+(VISE keeps script storage under `.pengvin/data/vise/scripts/.data/`, not inside the mod folder) with
+`"overrides": {}`. Put your names there, GTA name on the left, real name on the right:
 
 ```json
 {
