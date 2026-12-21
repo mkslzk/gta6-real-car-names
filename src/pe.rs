@@ -153,9 +153,7 @@ pub struct TextHooks {
 
 const P_EXISTS: &str = "56 57 53 48 83 EC 30 48 8D 3D ?? ?? ?? ?? 89 CE 48 89 F9 E8 ?? ?? ?? ?? 48 B8 00 00 00 00 FF FF FF FF";
 const P_LOCK_EXPECT: &str = "41 57 41 56 56 57 55 53 48 83 EC 28 8B 69 1C 48";
-const P_WORDS_OF_EXPECT: &str = "56 57 53 48 83 EC 40 45 31 C9 31 F6 E8 ?? ?? ?? ??";
 const P_UNLOCK_EXPECT: &str = "48 8B 01 FF 49 10 75 ?? 49 B8 00 00 00 00 FF FF";
-const P_FIND_ENTRY_EXPECT: &str = "41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC 78 C5 F9 7F 74 24 60";
 const P_GET_WORDS: &str = "48 8B 41 08 C5 F8 57 C0 49 89 40 18 C4 C1 78 11 00 66 41 C7 40 10 00 00 48 83 79 08 00 0F 95 C0 C3";
 
 fn single(img: &Image, pat: &str, name: &str) -> Result<u32, String> {
@@ -179,11 +177,15 @@ pub fn resolve_text_hooks(img: &Image) -> Result<TextHooks, String> {
         }
         Ok(target)
     };
+    // words_of is detoured by PengVIn itself (CText::Get patches its first 7 bytes;
+    // the call to find_entry at +0x0C stays intact), and find_entry is detoured by
+    // VISE when it runs. Both are still the right addresses (the detours pass
+    // through to the original), so no expect check on them - same as VISE does.
     let text_lock = from_rel(exists, 0x0A, "", "text_lock")?;
     let lock = from_rel(exists, 0x14, P_LOCK_EXPECT, "lock")?;
-    let words_of = from_rel(exists, 0x30, P_WORDS_OF_EXPECT, "words_of")?;
+    let words_of = from_rel(exists, 0x30, "", "words_of")?;
     let unlock = from_rel(exists, 0x3E, P_UNLOCK_EXPECT, "unlock")?;
-    let find_entry = from_rel(words_of, 0x0D, P_FIND_ENTRY_EXPECT, "find_entry")?;
+    let find_entry = from_rel(words_of, 0x0D, "", "find_entry")?;
     let get_words = single(img, P_GET_WORDS, "get_words")?;
     Ok(TextHooks { text_lock, lock, unlock, find_entry, get_words })
 }
