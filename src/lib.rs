@@ -158,7 +158,10 @@ impl NativeMod for RealCarNames {
             .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
             .collect();
         let n = kept.len();
-        dispatch::spawn();
+        // Dispatch patch disabled (v0.0.14): it crashed the title 2.5 min after patching
+        // (access violation in vcruntime140.dll, registers showed our "Porsche " string).
+        // See dispatch.rs for the analysis notes; re-enable when the table's lifetime is clear.
+        let _ = dispatch::status();
         Ok(Self {
             labels,
             kept,

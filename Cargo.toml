@@ -1,7 +1,7 @@
 [package]
 name = "real-car-names"
 description = "Real Car Names: replaces the game's vehicle make, model and combined name labels with their real-world names, for PengVIn (native Linux mod ABI v1). No VISE needed."
-version = "0.0.13"
+version = "0.0.14"
 edition = "2024"
 license = "GPL-3.0-or-later"
 publish = false
