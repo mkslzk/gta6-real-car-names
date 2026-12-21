@@ -59,15 +59,43 @@ for make, real in makes.items():
         out[(int(h, 16), "make", make)] = real
 
 # Model names: every label whose text is exactly the model name.
+# Some vehicles have no pt-BR model text (pt_text empty, e.g. Toros, Dubsta,
+# Itali RSX); for those the model part of the English GTA name is used, so
+# their model labels ("Toros" -> "Urus (2018)") are covered too.
+def model_part(v: dict) -> str:
+    name = v["gta_name"].strip()
+    m = re.match(r"^'\d\d .*? (.+)$", name)
+    if m:
+        return m.group(1)
+    if v["make"] and norm(name).startswith(norm(v["make"])):
+        return name[len(v["make"]):].strip()
+    return name
+
+
+# Candidate labels per hash; a text that several models share ("Mustang" is
+# both the 1965 and the S550) is ambiguous and left out.
+model_cand: dict[int, dict[str, str]] = {}
 for model in models:
     v = by_model.get(model)
-    if not v or not v["pt_text"]:
+    if not v:
         continue
     rm = real_model(v)
     if not rm:
         continue
-    for h in texts.get(norm(v["pt_text"]), []):
-        out[(int(h, 16), "model", model)] = rm
+    names = set()
+    if v["pt_text"].strip():
+        names.add(norm(v["pt_text"]))
+    else:
+        mp = model_part(v)
+        if mp:
+            names.add(norm(mp))
+    for n in names:
+        for h in texts.get(n, []):
+            model_cand.setdefault(int(h, 16), {})[model] = rm
+for h, cand in model_cand.items():
+    if len(set(cand.values())) == 1:
+        model, rm = next(iter(cand.items()))
+        out[(h, "model", model)] = rm
 
 # Combined "Make Model": every label whose text is exactly that.
 # One value per hash; a model with a real-name mapping beats one without

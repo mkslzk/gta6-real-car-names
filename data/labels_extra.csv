@@ -12,6 +12,7 @@ hash,kind,source,real
 021D2FA6,make,Coil,Tesla
 025F4E84,model,drafter,RS5 (2018)
 0273C534,model,flatdeck,De Hoop Brion (2010)
+0284BF88,model,yosemite1500,Silverado 1500 (2019)
 02E02C1D,combined,riata,"Ford Bronco (6. Gen, 2021)"
 02E19879,model,tiptruck,Kodiak (1980)
 03D78E1A,combined,xls,Mercedes-Benz GLS (2016)
@@ -110,6 +111,7 @@ hash,kind,source,real
 1B0B0C83,model,bombora,Contender 25 (2010)
 1B1BA85C,make,Granforma,Italdesign
 1B2287A1,combined,tribike,Pinarello Pinarello Dogma (2010)
+1BCF2921,model,jugular,XE SV Project 8 (2017)
 1C09F715,model,swamp,Swamp Buggy (1990)
 1C21A948,make,Invetero,Chevrolet
 1C50690B,model,greta,Jetta (2019)
@@ -174,20 +176,19 @@ hash,kind,source,real
 2C777342,model,forklift,Yale GLP060VX (2000)
 2C9FE006,model,comet7,"911 Turbo S Cabriolet (992, 2019)"
 2CE8C1E0,model,meritlx,"Impala (10. Gen, 2014)"
-2D22FA8D,model,bison4,"Ram 1500 (2. Gen, 1995)"
 2D22FA8D,model,bison900,"Ram 1500 (2. Gen, 1995)"
 2D545273,combined,dominatorbuggy,Ford Mustang Buggy (1967)
 2D6D913B,model,alvinov1,Panigale V2 (2020)
 2D7AA234,combined,greta,Volkswagen Jetta (2019)
 2E82F914,combined,hustler,Ford Coupe (1932)
 2E990E83,model,ambulance,Express 3500 (2003)
-2E990E83,model,ambulance2,Express 3500 (2003)
 2EA68690,model,rhino,M1 Abrams (1980)
 2EF0B157,combined,blista2,"Honda CRX (1. Gen, 1985)"
 2EF89E46,model,sanchez,YZ450F (2006)
 2F03547B,model,buzzard,MH-6 Little Bird (1980)
 2F043DA1,make,Whiffler,New Flyer
 2FD02B02,model,ragno,"Vespa (LX, 2005)"
+30261540,model,tempesta,Huracán (2014)
 30291860,model,spritz,"Sprinter (2. Gen, 2006)"
 308367B5,model,schafters,S-Klasse (2020)
 30B83C28,combined,zion2,"BMW M6 (E63, 2006)"
@@ -198,6 +199,7 @@ hash,kind,source,real
 31CD4FAF,model,thrax,Divo (2018)
 31FF82BB,model,transgressor,Cougar (1970)
 32174979,combined,rhino,Hauners M1 Abrams (1980)
+3262A68D,model,baller8,"Range Rover (L460, 2022)"
 32B91AE8,model,biff,Kenworth T800 (1987)
 32F45821,model,arcturus,Mark VIII (1993)
 332FF6E4,model,aleutian,"Expedition (4. Gen, 2018)"
@@ -222,6 +224,7 @@ hash,kind,source,real
 377360E3,make,Fathom,Infiniti
 381809F8,model,stanier55,Fairlane (1955)
 382D92B7,combined,rancher,Chevrolet S-10 Blazer (1986)
+383E3797,model,toros,Urus (2018)
 38535C4C,model,flatdeck,De Hoop Brion (2010)
 388872FF,make,Truffade,Bugatti
 38B0FA0D,combined,riataclassic,"Ford Bronco (1. Gen, 1970)"
@@ -255,6 +258,7 @@ hash,kind,source,real
 3DEE5EDA,model,blista2,"CRX (1. Gen, 1985)"
 3E3D1F59,model,thrax,Divo (2018)
 3E5DC117,model,moocher,Southwind (1983)
+3E9B1465,model,montagnexl,"Explorer (2. Gen, 1995)"
 3EC2313D,combined,gauntlet4,Dodge Challenger SRT Demon (2018)
 3ED0C49D,model,azure,Sea-Doo Spark (2014)
 3EDBDAA2,model,tribike,Pinarello Dogma (2010)
@@ -288,7 +292,6 @@ hash,kind,source,real
 458F1336,make,Karin,Toyota
 459ED3D6,model,guardiantx2,Super Duty (2017)
 45D56ADA,model,ambulance,Express 3500 (2003)
-45D56ADA,model,ambulance2,Express 3500 (2003)
 46B7FBE3,combined,firetruk2,MTL Pierce Arrow XT (2012)
 46E6CA25,model,deviant,Javelin (1972)
 476DDB38,combined,double,Honda CBR (2004)
@@ -364,8 +367,10 @@ hash,kind,source,real
 5DBBF4BA,model,telehandler,Telehandler (2016)
 5E278718,make,Buckingham,Rolls-Royce
 5F1CDE43,model,spritz,"Sprinter (2. Gen, 2006)"
+5F3A5BE2,model,tempesta,Huracán (2014)
 5F677EC0,model,shasa,Sea Ray 350 (2010)
 5F864125,combined,mammatus,Lapwing Cessna 172 (1956)
+5F9464CA,model,jubilee,Cullinan (2018)
 609E6002,model,mallard,Extra EA-300 (1988)
 60BBFFAF,combined,shuttle,Ford Transit Custom (2013)
 60BC6183,make,Sirius,Mercury
@@ -396,6 +401,7 @@ hash,kind,source,real
 65EC9656,model,seaenchantress,Crusader Boats (2005)
 667D0C36,combined,emerus,McLaren Senna (2018)
 667E1AD0,model,cavalcade3,Escalade-V (2023)
+66A60AE5,model,banshee,Viper (2013)
 6754F11C,combined,rhino,Hauners M1 Abrams (1980)
 67670AF9,make,Imponte,Pontiac
 679BC26F,make,Endurex,Pinarello
@@ -429,6 +435,7 @@ hash,kind,source,real
 705B85BD,make,Coil,Tesla
 705F9089,make,Western,Harley-Davidson
 7074F39D,model,bulldozer,CAT 963D (2005)
+70B62180,model,cypher,"M2 (F87, 2015)"
 70CB15B3,model,guardiantx2,Super Duty (2017)
 7146F599,model,clarion,Cigarette 38 Top Gun (2000)
 729A76FE,combined,allander,"Toyota RAV4 (5. Gen, 2019)"
@@ -449,12 +456,15 @@ hash,kind,source,real
 775B729A,combined,declasse500,Chevrolet Task Force (1955)
 77689A22,make,Gallivanter,Land Rover
 77CC38C9,combined,phantom3,JoBuilt GMC General (1981)
+77FF1497,model,nightblade2,Night Rod Special (2006)
 780A94AF,combined,carbonrs,Kawasaki 1199 Panigale (2012)
 781FB053,combined,duster,Bottcher Stearman Model 75 (1934)
 78E22BB0,combined,sanchez,Mitsubishi YZ450F (2006)
 79207256,model,kayak,Crescent Kayak (2015)
 794CB30C,model,esskey,Scrambler (2015)
+79DE2E5C,model,nightblade2,Night Rod Special (2006)
 79E49649,combined,cypher,"BMW M2 (F87, 2015)"
+7A068821,model,furia,Battista (2019)
 7A0C9E46,model,chino,Continental (1965)
 7A190FE3,model,bus2,Xcelsior (2010)
 7A60A59D,combined,thrax,Bugatti Divo (2018)
@@ -557,6 +567,7 @@ hash,kind,source,real
 9654FF59,combined,squalo,Suzuki Speedboat (2000)
 97E55D11,model,mammatus,Cessna 172 (1956)
 97F01789,model,lazer,F-16 (1978)
+981CF7EA,model,gauntlet4,Challenger SRT Demon (2018)
 98653EB9,model,parkland,Estate (1971)
 98952249,combined,sanchez,Mitsubishi YZ450F (2006)
 98A4660C,combined,coach,New Flyer Renaissance (1996)
@@ -596,6 +607,7 @@ A16B8DAD,combined,ambulance,Chevrolet Express 3500 (2003)
 A220B308,make,Ascot,Bentley
 A25332DD,combined,firetruk2,MTL Pierce Arrow XT (2012)
 A28F5649,combined,youga2,Dodge Ram Van (1974)
+A2B0B1D7,model,jugular,XE SV Project 8 (2017)
 A2E8FF9E,model,patriot3,Hummer H1 (1992)
 A37FA31E,combined,bulldozer,Caterpillar CAT 963D (2005)
 A3D5D25F,combined,banshee,Dodge Viper (2013)
@@ -634,7 +646,6 @@ AA8E730D,model,torlan,Azimut Atlantis 45 (2018)
 AA9D4987,combined,minivan,Dodge Grand Caravan (2008)
 AAE49679,model,crake,Airbus H120 (1995)
 AB03C968,combined,montagnexl,"Ford Explorer (2. Gen, 1995)"
-AB092C04,model,bison4,"Ram 1500 (2. Gen, 1995)"
 AB092C04,model,bison900,"Ram 1500 (2. Gen, 1995)"
 AB74FB7E,combined,stanierg2,Ford Crown Victoria (2011)
 ABBF56DC,combined,carbonrs,Kawasaki 1199 Panigale (2012)
@@ -666,6 +677,7 @@ B16E0DE6,model,mobilityscooter,Pride Maxima 3 (2010)
 B2CF7250,model,nimbus,Cessna Citation X (1996)
 B304CC86,combined,yosemite1500,Chevrolet Silverado 1500 (2019)
 B39B0AE6,model,lazer,F-16 (1978)
+B3B4BC71,model,yosemite1500,Silverado 1500 (2019)
 B41A0090,combined,devanity,Cadillac Eldorado (1959)
 B4421473,model,xls,GLS (2016)
 B49C57FF,make,Benefactor,Mercedes-Benz
@@ -694,6 +706,7 @@ B822A1AA,model,riot,Lenco BEAR (2000)
 B8D1DBE2,make,Vapid,Ford
 B8D2287F,make,Osprey,Winnebago
 B8E2AE18,model,zion2,"M6 (E63, 2006)"
+B96CACEA,model,paragon,Continental GT (2018)
 B98738F8,model,animus,"RS7 (2. Gen, 2013)"
 B9AB1496,model,reclaimerclassic,F-Series (1970)
 BA1A380D,model,lurepredator,Contender 25T (2010)
@@ -758,6 +771,7 @@ CA6F01EF,make,Benefactor,Mercedes-Benz
 CAC34113,model,asterope2,"Camry (XV30, 2001)"
 CAF4EB67,combined,bus2,New Flyer Xcelsior (2010)
 CB04EF25,make,Maibatsu,Mitsubishi
+CB454AE4,model,paragon,Continental GT (2018)
 CB5880EB,make,Truffade,Bugatti
 CB65C5C9,model,swamp,Swamp Buggy (1990)
 CB7D618D,model,mammatus,Cessna 172 (1956)
@@ -778,7 +792,6 @@ CFBB35AA,make,Benefactor,Mercedes-Benz
 CFF5584E,make,Pfister,Porsche
 CFF986EB,model,schafters,S-Klasse (2020)
 D09E6BCD,model,ambulance,Express 3500 (2003)
-D09E6BCD,model,ambulance2,Express 3500 (2003)
 D1CFFFBE,combined,mallard,Lapwing Extra EA-300 (1988)
 D1E514D0,make,Mammoth,Hummer
 D237D00E,combined,nightblade2,Harley-Davidson Night Rod Special (2006)
@@ -792,10 +805,12 @@ D3E3D569,model,polmav,AS350 (1974)
 D425FE2C,make,Vapid,Ford
 D44CF553,model,rancher,S-10 Blazer (1986)
 D4569B5A,combined,baller8,"Land Rover Range Rover (L460, 2022)"
+D496E859,model,neon,Taycan (2019)
 D4AE63D9,model,seasparrow,Sikorsky S-300 (1964)
 D4BEDE66,model,furrowtc2350,New Holland TS6 (2000)
 D5270EA7,model,phantom3,GMC General (1981)
 D577C962,model,bus2,Xcelsior (2010)
+D5909937,model,tempesta,Huracán (2014)
 D5F56270,model,ganado,Ranchero (1970)
 D65E181A,make,Progen,McLaren
 D7278283,model,emperor,Brougham (1985)
@@ -826,7 +841,7 @@ DF9D1E88,combined,thrax,Bugatti Divo (2018)
 DFF0594C,model,caddy2,Club Car DS (1982)
 E0011FC7,model,dominatorbuggy,Mustang Buggy (1967)
 E0A7310B,model,ambulance,Express 3500 (2003)
-E0A7310B,model,ambulance2,Express 3500 (2003)
+E0BDB774,model,hellion,"Patrol (Y60, 1995)"
 E1312110,combined,bombora,Bombora Contender 25 (2010)
 E1B7C320,model,montagne,"Explorer (6. Gen, 2020)"
 E1FB33B6,combined,dinghy,Dingus RIB (2015)
@@ -839,6 +854,7 @@ E36B87A2,model,sedna,Sea-Doo RXT-X 300 (2018)
 E373055E,model,dominatorclassic,Mustang (1965)
 E3788BB1,model,impaler5,Impala SS (1995)
 E417604B,combined,blazer4,Kawasaki YFZ450 (2004)
+E41B75B3,model,italirsx,SF90 Stradale (2019)
 E43C11E5,model,fr36,"G35 (V35, 2002)"
 E45CDD23,combined,carbonrs,Kawasaki 1199 Panigale (2012)
 E4CBF4DE,model,lurepredator,Contender 25T (2010)
@@ -857,6 +873,7 @@ E751BD65,make,Buckingham,Rolls-Royce
 E7812671,model,sentinelclassic2,"M3 (E30, 1986)"
 E7B0F78A,combined,azure,Sea-Doo Sea-Doo Spark (2014)
 E7C4385A,make,Nagasaki,Kawasaki
+E7F24DFC,model,coquette4,Corvette C8 (2020)
 E8162FA5,model,bison1800,"Ram 1500 (DT, 2019)"
 E887C3B6,combined,akane,Chevrolet Sonic (2011)
 E8C0E668,combined,maverick,Rolls-Royce Bell 206L (1975)
@@ -867,6 +884,7 @@ E9BD9D71,make,Stanley,New Holland
 E9BFB74A,combined,vitello,Lamborghini Aventador (2011)
 E9CA2331,combined,vitello,Lamborghini Aventador (2011)
 EA309838,make,Vapid,Ford
+EA61B00B,model,zorrusso,Zerouno (2017)
 EA84C752,combined,marshall,"Ford Super Duty (4. Gen, 2017)"
 EBC24DF2,model,swift,AW109 (1971)
 EBDFC681,make,Canis,Jeep
@@ -879,10 +897,12 @@ EE04C767,make,Pfister,Porsche
 EE28C092,make,Grotti,Ferrari
 EE5B38D4,combined,lazer,Hauners F-16 (1978)
 EEA408F6,combined,benson,International International 4700 (1997)
+EEF17F72,model,carbonizzare,California (2008)
 EF4E56BD,model,sandking_4dr,"Super Duty (3. Gen, 2011)"
 EF4F7189,combined,crake,Decker Airbus H120 (1995)
 EFB7D88F,combined,gauntlet5,"Dodge Challenger (1. Gen, 1969)"
 EFDD49F4,make,Sirius,Mercury
+F04FBD26,model,futo,AE86 (1985)
 F05CF882,combined,nimbe,Kawasaki BWs 125 (2009)
 F0ED4BFC,model,sugoi,"Civic Type R (FK8, 2017)"
 F1030F87,combined,cargobob,Hauners CH-53K King Stallion (2008)
@@ -898,6 +918,7 @@ F522D8D0,model,montagne,"Explorer (6. Gen, 2020)"
 F55B5EA0,model,iota,Isuzu Elf (2000)
 F55D2F7A,model,impaler6,"Impala (6. Gen, 1980)"
 F57463BB,model,bus2,Xcelsior (2010)
+F578F9D4,model,dubsta,G-Klasse (2019)
 F58270E3,model,buccaneer,Riviera (1965)
 F5E9B960,combined,mule,Mitsubishi Mule
 F61364C4,combined,banshee,Dodge Viper (2013)
@@ -926,6 +947,7 @@ FBCEA1B7,make,Principe,Ducati
 FC18D3D1,make,Vapid,Ford
 FC30A2A8,model,stanierg2,Crown Victoria (2011)
 FC3E5F4D,combined,schutzen,Mercedes-Benz Maybach 6 (2016)
+FC4E8C1A,model,vitello,Aventador (2011)
 FC878C91,model,sentinelclassic2,"M3 (E30, 1986)"
 FCDD5EFB,model,volatus,H160 (2015)
 FCFCB68B,model,cargobob,CH-53K King Stallion (2008)
@@ -933,6 +955,7 @@ FD0EF424,combined,seashark,Sea-Doo Sea-Doo RXT (2009)
 FD17658C,make,Reynolds,Kellison
 FD20647A,make,Shitzu,Suzuki
 FD5F2FCB,model,growler,718 Cayman GT4 (2019)
+FD967CDB,model,bandito,Dune Buggy (1977)
 FDAEBF27,model,aleutian,"Expedition (4. Gen, 2018)"
 FDE424E7,combined,slamvan,Ford F-100 (1956)
 FE6D9E0B,model,dominatorbuggy,Mustang Buggy (1967)
