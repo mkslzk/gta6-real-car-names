@@ -12,7 +12,7 @@ Replaces the fictional vehicle **make** and **model** names of GTA VI with their
 | Progen Emerus | **McLaren Senna (2018)** |
 | Pfister Comet S2 | **Porsche 911 Turbo S Cabriolet (992, 2019)** |
 | Vapid Dominator | **Ford Mustang (S550, 2015)** |
-| … | 55 makes, 256 models, **963 text labels** |
+| … | 55 makes, 256 models, **895 text labels** |
 
 It changes the names everywhere the game shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts.
 
@@ -43,7 +43,7 @@ image at 0x140000000, text hooks resolved
 done, all 963 labels set
 ```
 
-A few labels (68 of 963 at the time of writing) are not loaded by the game at startup; the mod keeps retrying them (every 0.25 s) and logs how many are still missing.
+The mod carries 895 labels: 68 of the original 963 are not resolvable in the running game (25 do not exist in the runtime text dump, 43 are copies whose text is already set through other labels) and are listed in `data/nonexistent.txt`; the build skips them.
 
 ## How it works
 
@@ -99,13 +99,11 @@ cargo test --release -p real-car-names             # unit tests
 
 Real-life matches are community identifications (gtapoint.com, gtabites.com, thegta6map.com, GTA Wiki, gtabase, tracker.gg); Rockstar never names real cars. `confidence` marks how sure a match is (`high` / `medium`).
 
-## Limits (v0.0.9)
+## Limits (v0.0.11)
 
 - **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce** (Jubilee → Cullinan, Windsor Drop → Dawn), so helicopters and jets from that make read "Rolls-Royce …" too.
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
-- A few labels are not loaded at game start (68 of 963); the mod keeps retrying and logs them.
 - Police callouts and description texts ("a Porsche Comet") are not changed yet.
-- 68 labels need `find_entry` to return an entry; labels the game never loads stay original.
 
 ## License and credits
 
