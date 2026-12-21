@@ -1,163 +1,218 @@
-//! Real Car Names — PengVIn native mod (ABI v1) that hands its `scripts/`
-//! folder to VISE. All the text work is in `scripts/real_car_names.luau`.
+//! Real Car Names — PengVIn native mod (ABI v1).
 //!
-//! On load it also makes sure VISE allows enough text-label overrides: the
-//! script sets 749 labels and VISE's default limit is 256. It raises
-//! `text_label_max_overrides` in the VISE `vise.ini` (next to the VISE mod)
-//! once; VISE reads that file at its own start, so one PengVIn restart is
-//! needed the first time.
+//! Replaces the game's vehicle make/model text labels with their real-world
+//! names (Pegassi Tempesta -> Lamborghini Huracán). It sets the labels itself,
+//! the way VISE does: look the label up with the game's own `find_entry` under
+//! its text lock and point the entry's words at our copy. No VISE, no slot
+//! limit, no config file.
+//!
+//! Own names: `overrides.txt` next to the `.so` (one `GTA name = Real name`
+//! per line, `#` comments), then restart PengVIn.
 
+mod labels;
+mod pe;
+mod text;
+
+use std::collections::HashMap;
+use std::ffi::CString;
 use std::fs;
 use std::path::PathBuf;
+use std::sync::{Arc, OnceLock};
+use std::thread;
+use std::time::Duration;
 
 use pengvin_mod::{Host, LogLevel, NativeMod, declare_mod};
-use vise_bridge::ViseBridgeMod;
 
-const NEEDED_OVERRIDES: u32 = 749;
-const WANT_OVERRIDES: u32 = 1024;
-const WANT_STORE_KIB: u32 = 512;
+use text::TextLabels;
 
-/// New vise.ini text with the override limit raised, or None when it is fine.
-/// Keeps every other line; replaces an existing `text_label_max_overrides`
-/// line, otherwise appends the keys under the `[vise]` section.
-fn raise_ini(existing: &str) -> Option<String> {
-    let mut current: Option<u32> = None;
-    for line in existing.lines() {
-        let t = line.trim();
-        if let Some((k, v)) = t.split_once('=') {
-            if k.trim() == "text_label_max_overrides" {
-                current = v.trim().parse::<u32>().ok();
-            }
-        }
-    }
-    if current.unwrap_or(0) >= NEEDED_OVERRIDES {
-        return None;
-    }
+static LOG_HOST: OnceLock<Host> = OnceLock::new();
 
-    let mut out = String::new();
-    let mut replaced = false;
-    let mut has_store = false;
-    let mut last_section = String::new();
-    for line in existing.lines() {
-        let t = line.trim();
-        if t.starts_with('[') {
-            last_section = t.to_string();
-        }
-        if let Some((k, _)) = t.split_once('=') {
-            if k.trim() == "text_label_max_overrides" {
-                out.push_str(&format!("text_label_max_overrides = {WANT_OVERRIDES}\n"));
-                replaced = true;
-                continue;
-            }
-            if k.trim() == "text_label_store_kib" {
-                has_store = true;
-            }
-        }
-        out.push_str(line);
-        out.push('\n');
+fn log(level: LogLevel, msg: &str) {
+    match LOG_HOST.get() {
+        Some(h) => h.log(level, msg),
+        None => eprintln!("real-car-names: {msg}"),
     }
-    if !replaced {
-        if !last_section.starts_with("[vise]") {
-            if !out.is_empty() && !out.ends_with("\n\n") {
-                out.push('\n');
-            }
-            out.push_str("[vise]\n");
-        }
-        out.push_str(&format!("text_label_max_overrides = {WANT_OVERRIDES}\n"));
-    }
-    if !has_store {
-        out.push_str(&format!("text_label_store_kib = {WANT_STORE_KIB}\n"));
-    }
-    Some(out)
 }
 
-/// Raises VISE's text-label override limit in `mods/vise/vise.ini` when it is
-/// missing or too small. Returns true when the file was changed.
-fn ensure_vise_ini(host: &Host) -> bool {
-    let mod_dir = PathBuf::from(host.mod_dir());
-    let Some(mods_root) = mod_dir.parent() else {
-        return false;
-    };
-    let path = mods_root.join("vise").join("vise.ini");
-    let existing = fs::read_to_string(&path).unwrap_or_default();
-    let Some(updated) = raise_ini(&existing) else {
-        return false;
-    };
+/// The mod folder: where our own library sits in /proc/self/maps.
+fn own_mod_dir(host: &Host) -> PathBuf {
+    if let Ok(maps) = fs::read_to_string("/proc/self/maps") {
+        for line in maps.lines() {
+            if let Some(at) = line.find('/') {
+                let p = line[at..].trim();
+                if p.ends_with("libreal_car_names.so") {
+                    if let Some(dir) = PathBuf::from(p).parent() {
+                        return dir.to_path_buf();
+                    }
+                }
+            }
+        }
+    }
+    PathBuf::from(host.mod_dir())
+}
 
-    if fs::create_dir_all(path.parent().unwrap_or(&path)).is_ok() && fs::write(&path, updated).is_ok() {
-        host.log(
+fn norm_name(s: &str) -> String {
+    let mut out = String::new();
+    for c in s.trim().to_lowercase().chars() {
+        match c {
+            'ü' => out.push('u'),
+            'ä' => out.push('a'),
+            'ö' => out.push('o'),
+            'ß' => out.push_str("ss"),
+            _ => out.push(c),
+        }
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Reads `overrides.txt` (`GTA name = Real name`, `#` comments) and returns
+/// (label, words) pairs for the names it knows.
+fn read_overrides(dir: &PathBuf) -> Vec<(u32, String)> {
+    let path = dir.join("overrides.txt");
+    let Ok(text) = fs::read_to_string(&path) else {
+        let _ = fs::write(
+            &path,
+            "# Own names: GTA name = real name\n# Left: make, model or \"Make Model\" as in the game.\n# Example: Pegassi Tempesta = Lamborghini Huracán\n",
+        );
+        return Vec::new();
+    };
+    let mut index: HashMap<&str, &[u32]> = HashMap::new();
+    for (name, hashes) in labels::NAMES {
+        index.insert(name, hashes);
+    }
+    let mut out = Vec::new();
+    let mut unknown = 0usize;
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let Some((gta, real)) = line.split_once('=') else { continue };
+        let real = real.trim();
+        if real.is_empty() {
+            continue;
+        }
+        match index.get(norm_name(gta).as_str()) {
+            Some(hashes) => {
+                for h in *hashes {
+                    out.push((*h, real.to_string()));
+                }
+            }
+            None => unknown += 1,
+        }
+    }
+    if unknown > 0 {
+        log(LogLevel::Warn, &format!("overrides.txt: {unknown} unknown names ignored"));
+    }
+    out
+}
+
+struct RealCarNames {
+    _labels: Arc<TextLabels>,
+}
+
+impl NativeMod for RealCarNames {
+    fn init(host: Host) -> Result<Self, String> {
+        let _ = LOG_HOST.set(host);
+        let img = pe::find_image().ok_or("GTA VI 1.0.2.1 image not found in this process")?;
+        let hooks = pe::resolve_text_hooks(&img)?;
+        log(
+            LogLevel::Info,
+            &format!("image at {:#x}, text hooks resolved", img.base),
+        );
+        let labels = Arc::new(TextLabels::new(&img, &hooks));
+
+        // Words we want: built-in table, then overrides.txt on top.
+        let mut wanted: HashMap<u32, String> = HashMap::new();
+        for (h, words) in labels::LABELS {
+            wanted.insert(*h, (*words).to_string());
+        }
+        let dir = own_mod_dir(LOG_HOST.get().unwrap());
+        let overrides = read_overrides(&dir);
+        let override_count = overrides.len();
+        for (h, words) in overrides {
+            wanted.insert(h, words);
+        }
+        log(
             LogLevel::Info,
             &format!(
-                "real-car-names: set VISE text_label_max_overrides = {WANT_OVERRIDES} in {} - restart PengVIn once to apply",
-                path.display()
+                "{} labels wanted ({} built-in, {override_count} from overrides.txt)",
+                wanted.len(),
+                labels::LABELS.len()
             ),
         );
-        return true;
-    }
-    host.log(
-        LogLevel::Warn,
-        &format!("real-car-names: could not update {}", path.display()),
-    );
-    false
-}
 
-struct RealCarNamesMod {
-    bridge: ViseBridgeMod,
-}
+        // Keep the words alive for the game (leaked on purpose, the game keeps pointers).
+        let kept: Vec<(u32, usize)> = wanted
+            .into_iter()
+            .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
+            .collect();
 
-impl NativeMod for RealCarNamesMod {
-    fn init(host: Host) -> Result<Self, String> {
-        let _ = ensure_vise_ini(&host);
-        Ok(Self {
-            bridge: ViseBridgeMod::build(host, "real-car-names", None, None, Some("scripts"), None),
-        })
+        let labels_thread = labels.clone();
+        thread::spawn(move || {
+            let total = kept.len();
+            let mut is_set = vec![false; total];
+            let mut done = 0usize;
+            let mut tries = 0u32;
+            while done < total {
+                if text::stopping() {
+                    return;
+                }
+                for (i, (h, words)) in kept.iter().enumerate() {
+                    if !is_set[i] && labels_thread.set(*h, *words as *const u8) {
+                        is_set[i] = true;
+                        done += 1;
+                    }
+                }
+                tries += 1;
+                if done == total {
+                    break;
+                }
+                if tries == 15 {
+                    log(
+                        LogLevel::Info,
+                        &format!("{done}/{total} labels set so far, still trying ({total} wanted)"),
+                    );
+                } else if tries % 50 == 0 {
+                    log(
+                        LogLevel::Info,
+                        &format!("{done}/{total} labels set so far, still trying"),
+                    );
+                }
+                thread::sleep(Duration::from_secs(2));
+            }
+            log(LogLevel::Info, &format!("done, all {total} labels set"));
+            loop {
+                if text::stopping() {
+                    return;
+                }
+                thread::sleep(Duration::from_secs(1));
+                labels_thread.keep();
+            }
+        });
+
+        Ok(Self { _labels: labels })
     }
 
     fn register(&self, _host: Host) -> Result<(), String> {
-        self.bridge.register_bridge();
         Ok(())
     }
 
     fn shutdown(&self) {
-        self.bridge.shutdown_bridge();
+        text::STOP.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 }
 
-declare_mod!(RealCarNamesMod);
+declare_mod!(RealCarNames);
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn missing_file_gets_vise_section() {
-        let out = raise_ini("").unwrap();
-        assert!(out.starts_with("[vise]\n"));
-        assert!(out.contains("text_label_max_overrides = 1024\n"));
-        assert!(out.contains("text_label_store_kib = 512\n"));
-    }
-
-    #[test]
-    fn small_value_is_replaced_and_other_lines_kept() {
-        let out = raise_ini("[vise]\nlog_level = info\ntext_label_max_overrides = 256\n").unwrap();
-        assert!(out.contains("log_level = info\n"));
-        assert!(out.contains("text_label_max_overrides = 1024\n"));
-        assert!(!out.contains("= 256\n"));
-        assert!(out.contains("text_label_store_kib = 512\n"));
-    }
-
-    #[test]
-    fn big_enough_is_untouched() {
-        let ini = "[vise]\ntext_label_max_overrides = 1024\n";
-        assert!(raise_ini(ini).is_none());
-        assert!(raise_ini("[vise]\ntext_label_max_overrides = 800\n").is_none());
-    }
-
-    #[test]
-    fn key_is_added_under_vise_even_with_other_sections() {
-        let out = raise_ini("[luau]\nmax_scripts = 64\n").unwrap();
-        assert!(out.contains("[luau]\nmax_scripts = 64\n"));
-        assert!(out.contains("[vise]\ntext_label_max_overrides = 1024\n"));
-        assert!(out.contains("text_label_store_kib = 512\n"));
+    fn norm_name_handles_umlauts_and_spaces() {
+        assert_eq!(norm_name("  Übermacht  Cypher "), "ubermacht cypher");
+        assert_eq!(norm_name("PEGASSI Tempesta"), "pegassi tempesta");
+        assert_eq!(norm_name("Weiß"), "weiss");
     }
 }
