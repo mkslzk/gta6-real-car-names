@@ -1,0 +1,328 @@
+model	gta_name	category	label	make_label	make	pt_text	key64
+zorrusso	Granforma Zorrusso	Super	D757D97D	60D20B39	Granforma		0xE2DB600C92AC9F01
+tempesta	Pegassi Tempesta	Super	1044926F	BC06A36A	Pegassi		0xC5DFEB180225A12A
+vitello	Pegassi Vitello	Super	78529595	BC06A36A	Pegassi		0xB6D4DCD1E5ACCBE0
+furia	Piccia Furia	Super	3944D5A0	F6776436	Piccia		0x53A3F4AE497E0C3B
+emerus	Progen Emerus	Super	4EE74355	AD7B0D61	Progen	Emerus	0x9132B1FA6B156C7C
+thrax	Truffade Thrax	Super	3E3D1F59	388872FF	Truffade	Thrax	0x98616824B640027A
+elegy	'90 Annis Elegy	Sports	0BBA2261	9257F5D5	Annis	Elegy (1990)	0xD3A19CECE719C563
+banshee	Bravado Banshee	Sports	C1E908D2	C33EC64C	Bravado		0x4892BE1F9E76DE37
+carbonizzare	Grotti Carbonizzare	Sports	7B8AB45F	3D60C83D	Grotti		0xAB50F48174204E80
+italirsx	Grotti Itali RSX	Sports	BB78956A	3D60C83D	Grotti		0xFC18EF4CCE88602D
+coquette	Invetero Coquette	Sports	067BC037	4FB08E27	Invetero	Coquette	0xEAAF21F38026627D
+coquette4	Invetero Coquette D10	Sports	98F65A5E	4FB08E27	Invetero		0x96F79E5E3405B7E9
+jugular	Ocelot Jugular	Sports	F38C4245	E70FDAE9	Ocelot		0x910B1F8191B0BE04
+cometretro	'88 Pfister Comet	Sports	C189E231	55176180	Pfister	Comet (1988)	0xD13C87879EDBAE35
+comet7	Pfister Comet S2	Sports	440851D8	55176180	Pfister	Comet S2	0xF061C09618DF81F2
+growler	Pfister Growler	Sports	4DC079D7	55176180	Pfister	Growler	0x45F41128D3E3CCE2
+neon	Pfister Neon	Sports	91CA96EE	55176180	Pfister		0xE37CF089BDAFE9F0
+devanity	'59 Albany Devanity	SportsClassics	FA9D4065	43F665B1	Albany	Devanity (1959)	0xE0E74980BEB45423
+manana	'77 Albany Manana	SportsClassics	81634188	43F665B1	Albany	Mañana (1977)	0x3FF96578A9E94CCE
+impaler6	'80 Declasse Impaler	SportsClassics	F55D2F7A	8E3131D9	Declasse	Impaler (1980)	0x263BED25BE0A4AFA
+mambagt	'64 Declasse Mamba GT	SportsClassics	63171D46	8E3131D9	Declasse	Mamba GT (1964)	0x7BC49229355A3150
+parkland	'71 Declasse Parkland	SportsClassics	615872F5	8E3131D9	Declasse	Parkland (1971)	0xB0BE6E84D970FC62
+cheetah2	'95 Grotti Cheetah	SportsClassics	0D4E5F4D	3D60C83D	Grotti	Cheetah (1995)	0xA7F6AF9F0637077C
+coquette2	'64 Invetero Coquette	SportsClassics	3C4E2113	4FB08E27	Invetero	Coquette (1964)	0xD71B36A1BD18A62C
+infernus2	'96 Pegassi Infernus	SportsClassics	AC33179C	BC06A36A	Pegassi	Infernus (1996)	0x541613F9417C82BA
+wymankitcar	Reynolds Kit Car	SportsClassics	070DA056	700921DC	Reynolds	Kit Car	0x4D7D198C1208432D
+woodland	'85 Schyster Woodland	SportsClassics	DCBE2E3F	844F38F7	Schyster	Woodland (1985)	0x78BDE0055076A5DE
+sungrazer	'61 Sirius Sungrazer	SportsClassics	CC891FEB	60BC6183	Sirius	Sungrazer (1961)	0x4491DD0C59FF2889
+sentinelclassic2	'85 Ubermacht Sentinel	SportsClassics	FC878C91	9F5DEAEA	Übermacht	Sentinel (1985)	0x4956E53AFB9AE09A
+stanier55	'55 Vapid Stanier	SportsClassics	2BD3B846	D425FE2C	Vapid	Stanier (1955)	0xE5735C4129014981
+lasso	'90 Willard Lasso	SportsClassics	2A083060	737DAEC2	Willard	Lasso (1990)	0xEBFC100021CE01E2
+buccaneer	'65 Albany Buccaneer	Muscle	D756460C	43F665B1	Albany	Buccaneer (1965)	0x5E9E7A5F19DC7A1A
+gauntlet5	'69 Bravado Gauntlet Custom	Muscle	817AFAAD	C33EC64C	Bravado	Gauntlet personalizado (1969)	0x89A0FB6C8537830E
+gauntlet4	Bravado Gauntlet Hellfire	Muscle	734C5E50	C33EC64C	Bravado		0x1E4C5B339626C217
+stallion	'68 Classique Stallion	Muscle	A6A7128A	75D5817E	Classique	Stallion (1968)	0x48AE8B3AD2BCF538
+tulip	'72 Declasse Tulip	Muscle	56D42971	8E3131D9	Declasse	Tulip (1972)	0x3D45E1E69EC09232
+tulip2	'78 Declasse Tulip M-100	Muscle	1004EDA4	8E3131D9	Declasse	Tulip M-100 (1978)	0x606B327520962239
+vamos	'74 Declasse Vamos	Muscle	FD128DFD	8E3131D9	Declasse		0x4D2A4F546914F0A4
+chino	'65 Dundreary Chino	Muscle	14D69010	2C051A39	Dundreary	Chino (1965)	0x6B51DDE796318472
+phoenix	'77 Imponte Phoenix	Muscle	831A21D5	A449DAD3	Imponte	Phoenix (1977)	0x7D409A35DAD5745B
+ruiner	'82 Imponte Ruiner	Muscle	F26CEFF9	A449DAD3	Imponte	Ruiner (1982)	0xFD7543F31248CA3A
+deviant	'72 Schyster Deviant	Muscle	4C3FFF49	844F38F7	Schyster	Deviant (1972)	0xA6476A758597B199
+transgressor	'67 Transgressor	Muscle	31FF82BB	60BC6183	Sirius	Transgressor (1967)	0x72439F02BA1A9AC3
+dominator	Vapid Dominator	Muscle	04CE68AC	D425FE2C	Vapid	Dominator	0x01A1AE9AB2380F78
+dominatorclassic	'65 Vapid Dominator	Muscle	E2234987	D425FE2C	Vapid	Dominator (1965)	0x5C47104599AA0B25
+dominator9	Vapid Dominator GT	Muscle	E5B3ACA1	D425FE2C	Vapid	Dominator GT	0x72D7BF7ED381CA0C
+emperor	'85 Albany Emperor	CoupesSedans	D7278283	43F665B1	Albany	Emperor (1985)	0x8DB3B5E206EACA67
+hermes	'50 Albany Hermes	CoupesSedans	00E83C17	43F665B1	Albany	Hermes (1950)	0xD15B07BA93B816BD
+primo	Albany Primo	CoupesSedans	BB6B404F	43F665B1	Albany	Primo	0x334A71C4C0F2E29E
+vstr	Albany V-STR	CoupesSedans	56CDEE7D	43F665B1	Albany	V-STR	0xFD47A5EC186F2E11
+paragon	Ascot Paragon	CoupesSedans	E550775B	59489036	Ascot		0xD97CB42A0C5CC67D
+schafters	Benefactor Schafter S	CoupesSedans	CFF986EB	CFBB35AA	Benefactor	Schafter S	0xFC18BB001EEEAB2F
+schafter3	Benefactor Schafter V12	CoupesSedans	A774B5A6	CFBB35AA	Benefactor	Schafter V12	0x503D4B6178ED53FF
+schutzen	Benefactor Schutzen	CoupesSedans	34CFA6FA	CFBB35AA	Benefactor	Schutzen	0x2334AD44ED971FF4
+greta	BF Greta	CoupesSedans	EDB3AEBD	555CBC21	BF	Greta	0x1A57DBC37E9F7092
+bogan	Bravado Bogan	CoupesSedans	FF2CD77B	C33EC64C	Bravado	Bogan	0xF2AE22B4FF884488
+buffalo	'07 Bravado Buffalo	CoupesSedans	EDD516C6	C33EC64C	Bravado	Buffalo (2007)	0x4A107770FE63D53A
+buffalo6	'19 Bravado Buffalo	CoupesSedans	36F2D2CF	C33EC64C	Bravado	Buffalo (2019)	0x006FB8715D528CAE
+jubilee	Buckingham Jubilee	CoupesSedans	1B8165D3	5E278718	Buckingham		0xDFEDAFE6AF0544CA
+windsor2	Buckingham Windsor Drop	CoupesSedans	8CF5CAE1	5E278718	Buckingham	Windsor Drop	0xE35F4C932B2E9C3F
+raiden	Coil Raiden	CoupesSedans	A4D99B7D	705B85BD	Coil	Raiden	0xF2126B1FE8E6E83C
+akane	Declasse Akane	CoupesSedans	8777EE43	8E3131D9	Declasse	Akane	0x81C17FD1616D25F4
+meritlx	'20 Declasse Impaler	CoupesSedans	8A6354B8	8E3131D9	Declasse	Impaler (2020)	0xD955DFF62D34D472
+impaler5	'95 Declasse Impaler SZ	CoupesSedans	E3788BB1	8E3131D9	Declasse	Impaler SZ (1995)	0xA8F68CE7E46E0D83
+vigero3	Declasse Vigero ZX Convertible	CoupesSedans	1635C007	8E3131D9	Declasse	Vigero ZX conversível	0x30034415462A23E1
+blista2	'85 Dinka Blista	CoupesSedans	3DEE5EDA	F6CC87D3	Dinka	Blista (1985)	0x2C2AED8CDC208C27
+chavosxs	Dinka Chavos XS	CoupesSedans	16186345	F6CC87D3	Dinka	Chavos XS	0x08B52B6B0C6D8F2C
+sugoi	Dinka Sugoi	CoupesSedans	3ADB9758	F6CC87D3	Dinka	Sugoi	0x370BE17E0B6B7ED5
+arcturus	'93 Dundreary Arcturus	CoupesSedans	32F45821	2C051A39	Dundreary	Arcturus (1993)	0x6CA96923A869BA29
+sultan	Emperor Sultan	CoupesSedans	39DA2754	A5EA3D46	Emperor	Sultan	0x17E47FD641C94862
+vectre	Emperor Vectre	CoupesSedans	A42FC3A5	A5EA3D46	Emperor	Vectre	0xCAD62DB35E82D608
+fr36	Fathom FR36	CoupesSedans	E43C11E5	377360E3	Fathom	FR36	0xD8AD81C94214C243
+asterope2	Karin Asterope GZ	CoupesSedans	D3D366B1	2283966D	Karin	Asterope GZ	0x3E06C57806FDECD2
+feroci	'98 Karin Feroci	CoupesSedans	3A196CEA	2283966D	Karin	Feroci (1998)	0x096412BE222F408B
+futo	'85 Karin Futo	CoupesSedans	7836CE2F	2283966D	Karin		0x4C4015FEB328AF2C
+intruder	Karin Intruder	CoupesSedans	34DD8AA1	2283966D	Karin	Intruder	0xF859BABFBA9680C7
+penumbra	Maibatsu Penumbra	CoupesSedans	E9805550	64A6746F	Maibatsu	Penumbra	0xF213540D1A44A7F7
+penumbraff	'97 Maibatsu Penumbra FF	CoupesSedans	D3BE5F0C	64A6746F	Maibatsu	Penumbra FF (1997)	0xAB82B7E169E2278E
+drafter	Obey 8F Drafter	CoupesSedans	28EAB80F	C1F2E09D	Obey	8F Drafter	0x23C17EE8ED35894A
+animus	Obey Animus	CoupesSedans	B98738F8	C1F2E09D	Obey	Animus	0xDA58F0E6EFC40711
+tailgater2	Obey Tailgater S	CoupesSedans	B5D306A4	C1F2E09D	Obey	Tailgater S	0x973E6181F0D879DD
+pmp700	Schyster PMP 700	CoupesSedans	20FE4623	844F38F7	Schyster	PMP 700	0x3907B800D6180FB1
+willard	Transient	CoupesSedans	FE77EAE6	737DAEC2	Willard	Transient	0xB30F87FE30CA5AC0
+zion2	Ubermacht APOC	CoupesSedans	B8E2AE18	9F5DEAEA	Übermacht	APOC	0x460AE9E4BC7992D1
+cypher	Ubermacht Cypher	CoupesSedans	68A5D1EF	9F5DEAEA	Übermacht		0x321B763D05866BAD
+dominator7	Vapid Dominator ASP	CoupesSedans	196F9418	D425FE2C	Vapid	Dominator ASP	0xC9B18CF6B7CCF553
+hustler	'32 Vapid Hustler	CoupesSedans	23CA25F2	D425FE2C	Vapid	Hustler (1932)	0x2F81C06CC0A606B0
+lowline	Vapid Lowline	CoupesSedans	57A536C6	D425FE2C	Vapid	Lowline	0xE72C86983FEF4C16
+slamvan	'56 Vapid Slamvan	CoupesSedans	2B7F9DE3	D425FE2C	Vapid	Slamvan (1956)	0xC5101D817A676095
+stanier	'98 Vapid Stanier	CoupesSedans	A7EDE74D	D425FE2C	Vapid	Stanier (1998)	0x72373068D9E0599E
+stanierg2	Vapid Stanier G2	CoupesSedans	33F2DEA5	D425FE2C	Vapid	Stanier G2	0xBF0A70C52349C98F
+grouse	'92 Willard Grouse	CoupesSedans	7EAAC5F4	737DAEC2	Willard	Grouse (1992)	0xD9B8ECE077B55D68
+cavalcade3	Albany Cavalcade XL	SuvsPickups	C29F8F4E	43F665B1	Albany	Cavalcade XL	0xE10EC77986103679
+hellion	'95 Annis Hellion	SuvsPickups	EA6A047F	9257F5D5	Annis		0xFDF0D712CD97F52C
+dubsta	Benefactor Dubsta	SuvsPickups	462FE277	CFBB35AA	Benefactor		0x2E0B7176D1978A5C
+xls	Benefactor XLS	SuvsPickups	47BBCF2E	CFBB35AA	Benefactor	XLS	0x4BAA0F622BBAB2AD
+bison	Bravado Bison	SuvsPickups	FEFD644F	C33EC64C	Bravado	Bison	0x81BDC927EE9C8D03
+bison1800	Bravado Bison 1800	SuvsPickups	17B17BF8	C33EC64C	Bravado	Bison 1800	0x090032E09079F6FE
+bison3800	Bravado Bison 3800	SuvsPickups	50A8BEE2	C33EC64C	Bravado	Bison 3800	0x8F3AF4A6D6096AE5
+bison900	'95 Bravado Bison 900	SuvsPickups	AB092C04	C33EC64C	Bravado	Bison 900 (1995)	0x9F29DF31FB88898F
+dorado	Bravado Dorado	SuvsPickups	D2389392	C33EC64C	Bravado	Dorado	0x109C27150483CB0F
+gresleyxt	Bravado Gresley XT	SuvsPickups	D7C7B446	C33EC64C	Bravado	Gresley XT	0x879E06ECBD2569E2
+crawler	'82 Canis Crawler	SuvsPickups	CF37BCC3	E2640AF2	Canis		0xAEBBE86DFF3FAC68
+kamacho	Canis Kamacho	SuvsPickups	F8C2E0E7	E2640AF2	Canis	Kamacho	0x42DC813EB4C33611
+declasse500	'55 Declasse Bobcat 500	SuvsPickups	0443B4F4	8E3131D9	Declasse	Bobcat 500 (1955)	0xB9B9435DF4F32CE5
+bobcatxl	'84 Declasse Bobcat XL	SuvsPickups	3FC5D440	8E3131D9	Declasse	Bobcat XL (1984)	0x5003005B5D442414
+granger	Declasse Granger	SuvsPickups	9628879C	8E3131D9	Declasse	Granger	0x1226EFAFEE3CCE80
+granger3600lx	Declasse Granger 3600LX	SuvsPickups	1677CBB9	8E3131D9	Declasse	Granger 3600LX	0xEAA63C6E490A96D5
+picador	'72 Declasse Picador	SuvsPickups	59E0FBF3	8E3131D9	Declasse	Picador (1972)	0x0BF60E4074345147
+rancher	'86 Declasse Rancher	SuvsPickups	52DB01E0	8E3131D9	Declasse	Rancher (1986)	0xFDC2384703533C75
+walton	'81 Declasse Walton	SuvsPickups	62D848C4	8E3131D9	Declasse	Walton (1981)	0xB74B3DC9EF39491E
+yosemite	'67 Declasse Yosemite	SuvsPickups	6F946279	8E3131D9	Declasse	Yosemite (1967)	0x3A3B70BC9FAEDEE9
+yosemite1500	Declasse Yosemite 1500	SuvsPickups	8EF5E388	8E3131D9	Declasse		0x896C98E9E590C2EB
+landstalker2	Dundreary Landstalker XL	SuvsPickups	CE0B9F22	2C051A39	Dundreary	Landstalker XL	0x0969E976D376E60B
+baller2	Gallivanter Baller	SuvsPickups	08852855	928D8F43	Gallivanter	Baller	0xAC66DA55BED1EB5F
+baller8	Gallivanter Baller ST-D	SuvsPickups	CC8A305C	928D8F43	Gallivanter		0x40992EE4E6B8203D
+allander	Karin Allander	SuvsPickups	E8EE6CE3	2283966D	Karin	Allander	0xF6A2671DB763F034
+contender	Karin Contender	SuvsPickups	28B67ACA	2283966D	Karin	Contender	0xDEAC79748CD8CB2C
+rebel	'84 Karin Rebel	SuvsPickups	B802DD46	2283966D	Karin	Rebel (1984)	0xE6D023B848F1A02C
+toros	Pegassi Toros	SuvsPickups	BA5334AC	BC06A36A	Pegassi		0xA01897A6CC17886A
+astron	Pfister Astron	SuvsPickups	258C9364	55176180	Pfister	Astron	0x233129AD7F008CCF
+reblagts	Ubermacht Rebla GTS	SuvsPickups	D77E5276	9F5DEAEA	Übermacht	Rebla GTS	0x98DF87F7F6F8963D
+aleutian	Vapid Aleutian	SuvsPickups	FDAEBF27	D425FE2C	Vapid	Aleutian	0x96CED66C211414ED
+caracara4x4	Vapid Caracara 4x4	SuvsPickups	F3A5F200	D425FE2C	Vapid	Caracara 4x4	0x72FF33CB56CBAFCB
+ganado	'70 Vapid Ganado	SuvsPickups	CB84DF29	D425FE2C	Vapid	Ganado (1970)	0x65A46D35B8A9CFAD
+montagne	Vapid Montagne	SuvsPickups	E1B7C320	D425FE2C	Vapid	Montagne	0xAB8A9425D879B1C4
+montagnepu	Vapid Montagne Pickup	SuvsPickups	4E393796	D425FE2C	Vapid	Picape Montagne	0xF8725D4D916C3935
+montagnexl	Vapid Montagne XL	SuvsPickups	16C43D15	D425FE2C	Vapid		0xA50F1E0137DD851F
+reclaimer	Vapid Reclaimer	SuvsPickups	39DD8BB8	D425FE2C	Vapid	Reclaimer	0x2C53994D504CB073
+reclaimerclassic	'70 Vapid Reclaimer	SuvsPickups	B9AB1496	D425FE2C	Vapid	Reclaimer (1970)	0x272CFEA2B47C0A26
+riata	Vapid Riata	SuvsPickups	A4A4E453	D425FE2C	Vapid	Riata	0x1798B68C10F9C5D6
+riataclassic	'70 Vapid Riata	SuvsPickups	457926D1	D425FE2C	Vapid	Riata (1970)	0xFD9FB6022CD2E727
+sandking_4dr	Vapid Sandking XL	SuvsPickups	DDC0337E	D425FE2C	Vapid	Sandking XL	0x5414B212485DF7C9
+sandkingxt	Vapid Sandking XT	SuvsPickups	5255A737	D425FE2C	Vapid	Sandking XT	0x0BC314DB3E5FF14F
+bandito	'77 BF Bandito	OffRoad	0B6CD7A4	555CBC21	BF		0xAE4C6DB4025AB2FE
+bison4	'95 Bravado Bison	OffRoad	AB092C04	C33EC64C	Bravado	Bison 900 (1995)	0x6034E585C058FD02
+swamp	Bravado Swamp Blaster	OffRoad	1C09F715	C33EC64C	Bravado	Swamp Blaster	0x1064EA864C37F874
+mesa	Canis Mesa	OffRoad	36848602	E2640AF2	Canis	Mesa	0xBFB1B6CF400D352A
+verus	Dinka Verus	OffRoad	11CBC051	F6CC87D3	Dinka	Verus	0x4B82320CC5293143
+dominatorbuggy	'67 Dominator Buggy	OffRoad	E0011FC7	D425FE2C	Vapid	Dominator Buggy (1967)	0x10B562DEC1E138AA
+wastelander	HVY Wastelander	OffRoad	8E08EC82	A7BCCF23	HVY	Wastelander	0x37BBC46694970469
+bfinjection4	'73 Injection	OffRoad	44546439	555CBC21	BF	Injection (1973)	0xE1548070616D0EAA
+blast	Mer-Can Blast	OffRoad	194C4397	3D9CC777	Mer-Can	Blast	0xFDA9BEA1D416F987
+outlaw	Mer-Can Outlaw	OffRoad	185E2FF3	3D9CC777	Mer-Can	Outlaw	0x047F7E807B407545
+blazer4	Nagasaki Street Blazer	OffRoad	E5BA6858	ACD7918C	Nagasaki	Street Blazer	0xF72D33977C9E3BBB
+marshall	Vapid Marshall	OffRoad	49863E9C	D425FE2C	Vapid	Marshall	0x218ED6596DF2B209
+spritz	Benefactor Spritz	VansBuses	5F1CDE43	CFBB35AA	Benefactor	Spritz	0xCECE28CC3ED61D3E
+minivan	Bravado Sojourn	VansBuses	ED7EADA4	C33EC64C	Bravado	Sojourn	0xAFB9906D03F76A66
+youga2	'74 Bravado Youga	VansBuses	3D29CD2B	C33EC64C	Bravado	Youga (1974)	0x9694FFEC76339500
+yougaxl	'79 Bravado Youga XL	VansBuses	1779BDF3	C33EC64C	Bravado	Youga XL (1979)	0x96E180FBD7265F71
+boxville	Brute Boxville	VansBuses	898ECCEA	28F07CBA	Brute	Boxville	0xEFBDE46D13A6E565
+rentalbus	Brute Rental Bus	VansBuses	0DF7DE53	8E3131D9	Declasse	Ônibus fretado	0x8FDCF2BD589C7CA0
+taco	Brute Taco Van	VansBuses	744CA80D	28F07CBA	Brute	Van de taco	0x17CBD2686317A450
+bus2_dmg	Bus (Damaged)	VansBuses	F57463BB	2F043DA1	Whiffler	Ônibus	0x04183F18C5BB63B7
+bus2_frag	Bus (Wrecked)	VansBuses	F57463BB	2F043DA1	Whiffler	Ônibus	0x8B94586263CA99C1
+burrito	'98 Declasse Burrito	VansBuses	AFBB2CA4	8E3131D9	Declasse	Burrito (1998)	0x6D2E53BDC0867BE1
+vivanite	Karin Vivanite	VansBuses	AE2CC02A	2283966D	Karin	Vivanite	0xBCAF15C845737BDD
+journey	'78 Osprey Journey	VansBuses	F8D48E7A	B8D2287F	Osprey	Journey (1978)	0x21D5061307A28EDC
+rumpo	Vapid Rumpo	VansBuses	4543B74D	D425FE2C	Vapid	Rumpo	0xF1F7FF01F23FE089
+shifter	Vapid Shifter	VansBuses	AE679517	D425FE2C	Vapid	Shifter	0x72B512241F9BB986
+shuttle	Vapid Shuttle	VansBuses	875550CE	D425FE2C	Vapid	Shuttle	0xC38702A78B32861B
+speedo	Vapid Speedo	VansBuses	CFB3870C	D425FE2C	Vapid	Speedo	0xFBE64412FD712CE6
+voyager	Voyager	VansBuses	443AEFB6	00000000		Voyager	0x2D3AD15FD56BCBC0
+airbus	Whiffler Airport Bus	VansBuses	4C80EB0E	2F043DA1	Whiffler	Ônibus do aeroporto	0xEEBAE6AD3830E800
+bus2	Whiffler Bus	VansBuses	F57463BB	2F043DA1	Whiffler	Ônibus	0x684A6B97B6B0AC27
+coach	Whiffler Dashound	VansBuses	84718D34	2F043DA1	Whiffler	Dashound	0x49BCB0CD2D5CEE43
+moocher	'83 Willard Moocher	VansBuses	3E5DC117	737DAEC2	Willard	Moocher (1983)	0x071F190F26C024CC
+trotter	'95 Willard Trotter	VansBuses	11598105	737DAEC2	Willard	Trotter (1995)	0x2559BA9E0E35B891
+mobilityscooter	Boomazoom	Bicycles	B16E0DE6	64A6746F	Maibatsu	Boomazoom	0x3CBD42C50F146E14
+aphid	Bravado Aphid	Motorcycles	AFCA1A4F	C33EC64C	Bravado	Aphid	0x64C00B97DCD65192
+erode	Del Perro Erode	Bicycles	7324E3D9	43245FB3	Del Perro	Erode	0x80E3E11FE143AFD4
+scorcher	Del Perro Scorcher	Bicycles	F4E1AA15	43245FB3	Del Perro	Scorcher	0xB8A9409BD69C586C
+double	Dinka Double-T	Motorcycles	9C669788	F6CC87D3	Dinka	Double-T	0xBBE573F0B7DA49A8
+enduro	'72 Dinka Enduro	Motorcycles	6882FA73	F6CC87D3	Dinka	Enduro (1972)	0xC63881012176A9D4
+tribike	Endurex Aerobike	Bicycles	4339CD69	6B830DD5	Endurex	Aerobike	0xC6886898E7AAE4AF
+avarus	LCC Avarus	Motorcycles	81E38F7F	9B6071A7	LCC	Avarus	0x94A0AD092C470C9D
+manchez	Maibatsu Manchez	Motorcycles	A5325278	64A6746F	Maibatsu	Manchez	0x502184DCCEADEC47
+sanchez	Maibatsu Sanchez	Motorcycles	2EF89E46	64A6746F	Maibatsu	Sanchez	0x10D323D555AC74DB
+carbonrs	Nagasaki Carbon RS	Motorcycles	00ABB0C0	ACD7918C	Nagasaki	Carbon RS	0x736D06980A834213
+nimbe	Nagasaki Nimbe	Motorcycles	A91F52D1	ACD7918C	Nagasaki	Nimbe	0xA4E829B7E368EF47
+sfb1000	Nagasaki SFB 1000	Motorcycles	4E4EFE36	ACD7918C	Nagasaki	SFB 1000	0x074C429DDE950BC5
+alvinov1	Principe Alvino V1	Motorcycles	2D6D913B	FBCEA1B7	Principe	Alvino V1	0x303FCE14BF767611
+esskey	Principe Esskey	Motorcycles	794CB30C	FBCEA1B7	Principe	Esskey	0x87B6C9B709DD0B2F
+lectro	Principe Lectro	Motorcycles	26321E67	FBCEA1B7	Principe	Lectro	0x3E6C5CF47EB6609D
+pulsebike	Pulsebike	Motorcycles	0535315E	705F9089	Western	Moto-jato	0x036FE6FD0A3959A0
+eboost	Shift-E FAN-E	Bicycles	015E402D	131D0F7F	Shift-E	FAN-E	0x8EA8FC103C513F9A
+ragno	Taci Ragno	Motorcycles	8A7C7AC3	9E9CFC9D	Taci	Ragno	0x5CC62112F58B4E42
+bmx	Tuff BMX	Bicycles	43779C54	929FF5D0	Tuff	BMX	0x70D54E4D43616BCB
+fcr	Ubermacht FCR 1000	Motorcycles	25676EAF	9F5DEAEA	Übermacht	FCR 1000	0xC7F646CD87F9A2F4
+cruiser	Walter Cruiser	Bicycles	1ABA13B5	0FC98B60	Walter	Cruiser	0xC90B5928E300DA7F
+crusher	Walter Crusher	Bicycles	20898AFF	0FC98B60	Walter	Crusher	0x475005FA83394E3E
+lombike	Walter Lombike	Bicycles	4EC25B53	0FC98B60	Walter	Lombike	0x51FE21298AB08763
+cliffhanger	'72 Western Cliffhanger	Motorcycles	17420102	705F9089	Western	Cliffhanger (1972)	0x0664E3ECEF2012C2
+nightblade2	Western Nightblade	Motorcycles	4B70D427	705F9089	Western		0xA31EFFE428B7274C
+sovereign107	Western Sovereign 107	Motorcycles	0AAA8B43	705F9089	Western	Sovereign 107	0x9E726DFFC8D22DEC
+zombieb	Western Zombie Bobber	Motorcycles	DE05FB87	705F9089	Western	Zombie Bobber	0xABC6A0AF403D7B74
+wheelchair	Wheelchair	Bicycles	B9C8D333	C1F2E09D	Obey	Cadeira de rodas	0x7F6580222551992E
+airgator	Airgator Airboat 09	Boats	E54C8BCF	32E37F93	Airgator	Aerobarco 09	0x10880FEC5B245C35
+blade500	Blade 500	Boats	3C7261B2	C029C6FD	Blade	500	0x0AF5430C4343839E
+bombora	Bombora S23 CCS	Boats	1B0B0C83	270B486F	Bombora	S23 CCS	0xC82C4ABAAC7897A2
+calder	Calder CB69	Boats	1EEC0540	6C2BB75F	Calder	CB69	0x7929BE798B1D0469
+dibnah	Calder Dibnah	Boats	50F2D941	6C2BB75F	Calder	Dibnah	0x253F459366E7DC59
+marquis	Calder Marquis	Boats	C1CE1183	6C2BB75F	Calder	Marquis	0xBACEFD457E065833
+shasa	Calder Shasa	Boats	5F677EC0	6C2BB75F	Calder	Shasa	0x59428F74A4FF74E6
+torlan	Calder Torlan	Boats	AA8E730D	6C2BB75F	Calder	Torlan	0x132AA45AE110FEDB
+yakuruna	Calder Yakuruna	Boats	C50E1FDC	6C2BB75F	Calder	Yakuruna	0x13BE53D008CE965F
+clarion	Clarion	Boats	69F61675	69F61675	Clarion	Clarion	0xE8C66FF6F335D9C2
+kayak	Crest Kayak	Boats	E593F7E3	847B0052	Crest	Caiaque	0x590417B30B283C70
+dinghy	Dingus Como	Boats	3D961290	2BBEA605	Dingus	Como	0xCA0D7CD291657C2A
+nepa	Dingus Nepa	Boats	8C308D16	2BBEA605	Dingus	Nepa	0x32C29D59D28ACF7A
+flatdeck	Hulls Flatdeck	Boats	0273C534	FB5EDF64	Hulls	Barco plataforma	0xC5BD523449A93C6F
+pontoon	Hulls Pontoon	Boats	220B7718	FB5EDF64	Hulls	Pontoon	0x786497C08FD081F8
+seacab	Hulls Seacab	Boats	9A0DC77F	FB5EDF64	Hulls	Seacab	0x00408EADCA42BEF4
+seashark	Hydroblast	Boats	345B8F37	C2974024	Seashark	Hydroblast	0x22E9AE3CD4DC5EFF
+inflatableflamingo	Inflatable Flamingo	Boats	B91F76B2	00000000		Flamingo inflável	0x3B2B126772B99471
+inflatabletowring	Inflatable Towring	Boats	28B3EF7D	00000000		Reboque inflável	0xB65A13C589DAA389
+lurepredator	L35P	Boats	BA1A380D	B23A2321	Lure Predator	L35P	0x4788466D317AC90C
+skivvy	Lure Predator L20S	Boats	928C8BBC	B23A2321	Lure Predator	L20S	0xAF87F68524660D3C
+tao	Nagasaki Tao	Boats	BDFEA41A	ACD7918C	Nagasaki	Tao	0xFA7E8F53297907DC
+cretacean	Rugger Cretacean	Boats	68874308	CF2A30F6	Rugger	Cretacean	0xEB823EA1DAEE0460
+fortune	Rugger Fortune	Boats	255FC509	CF2A30F6	Rugger	Fortune	0x14B868D41CBF2B96
+hemming	Rugger Hemming	Boats	4912DA6A	CF2A30F6	Rugger	Hemming	0x743D62FABE07D567
+rhode	Rugger Rhode	Boats	F219AF13	CF2A30F6	Rugger	Rhode	0x9B5FFA9D722EF2D7
+seaenchantress	Sea Enchantress	Boats	7D7C88C0	FB5EDF64	Hulls	Sea Enchantress	0x1D607A69053F1E1D
+azure	Seashark Azure	Boats	B66EAD61	C2974024	Seashark	Azure	0x56A1339AB42CC155
+sedna	Seashark Sedna	Boats	E36B87A2	C2974024	Seashark	Sedna	0x5C11A6E01395A464
+squalo	Shitzu Squalo	Boats	17DF5EC2	A543BD1C	Shitzu	Squalo	0x1894B0C683E7E218
+speeder700gt	Speeder 700 GT	Boats	7C0D5FBD	0DC60D2B	Speeder	700 GT	0xEED924E131E0F119
+buzzard	Bottcher Buzzard	Helicopters	2F03547B	F3D837F5	Bottcher	Buzzard	0x964E35F77D2E6F77
+maverick	Buckingham Maverick	Helicopters	9D0450CA	5E278718	Buckingham	Maverick	0x7261F9EAA39B720E
+swift	Buckingham Swift	Helicopters	EBC24DF2	5E278718	Buckingham	Swift	0x82DB2B6C2C21A79A
+volatus	Buckingham Volatus	Helicopters	920016F1	5E278718	Buckingham	Volatus	0xD1AC77F0E14DBC67
+seasparrow	Nagasaki Sea Sparrow	Helicopters	D4AE63D9	ACD7918C	Nagasaki	Sea Sparrow	0xA71A14DE62ABC578
+supervolito	SuperVolito	Helicopters	881B4B5A	5E278718	Buckingham	SuperVolito	0x1B71D2901009EB57
+jet2	Bottcher 015A	Planes	8E6971D3	F3D837F5	Bottcher	015A	0xC4B9356855245200
+jet	Bottcher 020	Planes	3F119114	F3D837F5	Bottcher	020	0x719E595BD68E4625
+duster	Bottcher Duster	Planes	39D6779E	F3D837F5	Bottcher	Duster	0xA44599A225B944EE
+shamal	Buckingham Shamal	Planes	B79C1BF5	5E278718	Buckingham	Shamal	0xA12D0ADFB58E0BC1
+dzy200	DZY 200	Planes	C9C60901	00000000		DZY 200	0xA63BAA8E11CBBCFF
+dzy80	DZY 80	Planes	635D0E90	00000000		DZY 80	0x82626DC593D0A997
+duster2	Lapwing 300-H	Planes	05071B2D	E179D184	Lapwing	300-H	0x01707A893E970344
+mallard	Lapwing Mallard	Planes	8C0B8052	E179D184	Lapwing	Mallard	0xF9C61F0E90752BED
+mammatus	Lapwing Mammatus	Planes	97E55D11	E179D184	Lapwing	Mammatus	0x67A1CBFE0ADDFD54
+nimbus	Lapwing Nimbus	Planes	B2CF7250	E179D184	Lapwing	Nimbus	0xE083106878133705
+dodo	Mammoth Dodo	Planes	CA495705	A0BE9A09	Mammoth	Dodo	0xAFBE251620DAF34D
+216cstreamer	Streamer 216-C	Planes	D88841AB	E179D184	Lapwing	Streamer 216-C	0xA10BB1F7EDA7D841
+riot	Brute Police Riot	EmergencyMilitary	B822A1AA	28F07CBA	Brute	Riot policial	0x0BB9FDEFC4BDE3DB
+polmav	Buckingham Police Maverick	EmergencyMilitary	1517D4D9	5E278718	Buckingham	Maverick policial	0x58FC7079F9A30ABA
+valkyrie	Buckingham Valkyrie	EmergencyMilitary	A09E15FD	5E278718	Buckingham	Valkyrie	0x8BE72B3190F3264E
+crake	Decker Crake	EmergencyMilitary	AAE49679	4DEBA2CD	Decker	Crake	0x785D0AEFE4DFABBB
+ambulance	Declasse Ambulance	EmergencyMilitary	45D56ADA	8E3131D9	Declasse	Ambulância	0x3B0670BEA7102573
+coastguard	Dingus Garda	EmergencyMilitary	F0E46AEE	2BBEA605	Dingus	Garda	0x12AD0BECCB5DE87C
+apc	Hauners APC	EmergencyMilitary	2189D250	B91E5321	Hauners	APC	0x3E44C05A19E2EBBD
+brigade	Hauners Brigade	EmergencyMilitary	5A9EC131	B91E5321	Hauners	Brigade	0x813B4B530E463889
+cargobob	Hauners Cargobob	EmergencyMilitary	FCFCB68B	B91E5321	Hauners	Cargobob	0x27169B29EB40B641
+lazer	Hauners P-996 LAZER	EmergencyMilitary	B39B0AE6	B91E5321	Hauners	P-996 LAZER	0x6C0088BE0B1440A1
+rhino	Hauners Rhino Tank	EmergencyMilitary	2EA68690	B91E5321	Hauners	Tanque Rhino	0x833F7939ECB6A4E3
+ridgway	Hauners Ridgway	EmergencyMilitary	45990315	B91E5321	Hauners	Ridgway	0x4F0A932DE35A0E73
+ambulance2	Interstate Ambulance	EmergencyMilitary	D09E6BCD	F868A755	Interstate	Ambulância	0x4987C27AFC041E6D
+stockade	'99 Interstate Stockade	EmergencyMilitary	6827CF72	F868A755	Interstate	Stockade (1999)	0xBD6121AD56729DC4
+patriot3	'92 Mammoth Patriot	EmergencyMilitary	D80F4A44	A0BE9A09	Mammoth	Patriot (1992)	0x4F973E5E23201EB3
+firetruk2	MTL Pumper	EmergencyMilitary	65BCA221	ACE947D1	MTL	Pumper	0x9F174535F0776A5B
+digger	B3000 Excavator	IndustrialUtility	A63B5647	28F07CBA	Brute	B3000 Excavator	0xC5D7B9CD1CA9D5DE
+baletrailer	Bale Trailer	IndustrialUtility	5C27AA11	00000000		Trailer	0x36A5593334CF0B3A
+ripley	Brute Ripley	IndustrialUtility	CD935EF9	28F07CBA	Brute	Ripley	0x61E7A0A5901B7F5C
+biff	Cartright Biff	IndustrialUtility	32B91AE8	7C8379E2	Cartright	Biff	0xDDEF8843112B2F92
+hauler	Cartright Hauler	IndustrialUtility	5A82F9AE	7C8379E2	Cartright	Hauler	0xA2D98D0BFF75BABB
+tiptruck	Declasse D7700	IndustrialUtility	02E19879	8E3131D9	Declasse	D7700	0x81641535832FBD74
+dump	Dump	IndustrialUtility	810369E2	ACE947D1	MTL	Caminhão basculante	0x14A504B2366C4081
+furrowtc2350	Furrow TC 2350	IndustrialUtility	35D92731	8A4450CC	Stanley	Furrow TC 2350	0xEF09B242B682B9A9
+graintrailer	Grain Trailer	IndustrialUtility	3CC7F596	00000000			0xE629C6719A92536F
+airtug	HVY Airtug	IndustrialUtility	5D0AAC8F	A7BCCF23	HVY	Airtug	0xF5CCDB992CA0BFD0
+bulldozer	HVY Bulldozer	IndustrialUtility	7074F39D	A7BCCF23	HVY	Trator de esteira	0xDB4399E43A1C19DE
+benson	'97 Interstate Benson	IndustrialUtility	7A61B330	F868A755	Interstate	Benson (1997)	0xB1AABBE379E6C06B
+towtruck	'80 Interstate Yankee	IndustrialUtility	B12314E0	F868A755	Interstate	Yankee (1980)	0x3F0D910B190DB6FC
+tractor2	'99 Jack Sheepe Fieldmaster	IndustrialUtility	843B73DE	88A6FD89	Jack Sheepe	Fieldmaster (1999)	0x384976E3228FB145
+mb210	JoBuilt MB2-10	IndustrialUtility	9C46D824	FE9EFEF6	JoBuilt	MB2-10	0x449A8943A9DA8B26
+phantom3	'81 JoBuilt Phantom Custom	IndustrialUtility	0A90ED5C	FE9EFEF6	JoBuilt	Phantom personalizado (1981)	0xEFA16C1FC306C197
+rubble	JoBuilt Rubble	IndustrialUtility	9A5B1DCC	FE9EFEF6	JoBuilt	Rubble	0xA8E5B3B75595F855
+forklift	Lifta	IndustrialUtility	58E49664	A7BCCF23	HVY	Lifta	0x1E24E10BAA8F013A
+caddy	Maibatsu Caddy	IndustrialUtility	44623884	64A6746F	Maibatsu	Carrinho de golfe	0x7859CDC26928CE2D
+caddy2	'82 Maibatsu Caddy	IndustrialUtility	DFF0594C	64A6746F	Maibatsu	Carrinho de golfe (1982)	0xB961DE72C18EDF77
+iota	Maibatsu Iota	IndustrialUtility	2954A08A	64A6746F	Maibatsu	Iota	0x585D8E38D55ED8B4
+mule	Maibatsu Mule	IndustrialUtility	35ED670B	64A6746F	Maibatsu	Mule	0x2E5F37F8732E594F
+crane	MTL CR5013	IndustrialUtility	5E2E6CB6	ACE947D1	MTL	CR5013	0xF93024C990FA5BEE
+packer	MTL Packer	IndustrialUtility	21EEE87D	ACE947D1	MTL	Packer	0xD9DFB2A33DCC6CD0
+muckspreader	Mucker	IndustrialUtility	29370856	88A6FD89	Jack Sheepe	Distribuidor de esterco	0xF3482F1C2BBA4F6F
+sprayer	Sprayer	IndustrialUtility	3A23B2A1	88A6FD89	Jack Sheepe	Caminhão pulverizador	0x87B4C6DC5B0F23AE
+spreader	Spreader	IndustrialUtility	8682A85C	88A6FD89	Jack Sheepe	Caminhão dispersor	0x93081C85322F5E40
+telehandler	TH42 Telehandler	IndustrialUtility	5DBBF4BA	A7BCCF23	HVY	Manipulador telescópico TH42	0xE335F1738A073FEB
+golfcarthotrod	'32 Vapid Golfer	IndustrialUtility	77F52591	D425FE2C	Vapid	Golfer (1932)	0xB59FFDA014CF5C1A
+guardiantx2	Vapid Guardian TX2	IndustrialUtility	70CB15B3	D425FE2C	Vapid	Guardian TX2	0xA3BA78A119B73731
+traileradvert	Advert Trailer	TrailersTrains	812A4F6F	00000000			0x812159B63354BDF5
+airmule	Airmule	TrailersTrains	3D6AAA9B	00000000		Trem de carga	0x36D5B35F2DB4DECF
+train	AML 205	TrailersTrains	3C8E7B9D	AA6DFD06	AmLoco	AML 205	0xB93E52D4DD9036FF
+traincar2	AML C2	TrailersTrains	194EE929	AA6DFD06	AmLoco	AML C2	0x2B33B0680B745963
+trailerbaggage1	Baggage Trailer 1	TrailersTrains	B5736849	A7BCCF23	HVY	Trailer	0x95419D130DB9CFC8
+trailerbaggage2	Baggage Trailer 2	TrailersTrains	B5736849	A7BCCF23	HVY	Trailer	0x5206C866C9A12887
+trailerboats1	Boat Trailer 1	TrailersTrains	1F3D44B5	00000000		Reboque de barco	0xC6046E50D9AAB079
+trailerboats2	Boat Trailer 2	TrailersTrains	1F3D44B5	00000000		Reboque de barco	0xB237161F01B3A9AD
+trailerboats3	Boat Trailer 3	TrailersTrains	1F3D44B5	00000000		Reboque de barco	0x3D4C96A3B2BD14FE
+trailerboats4	Boat Trailer 4	TrailersTrains	1F3D44B5	00000000		Reboque de barco	0x5E5E5958D4AD69D2
+trailerboats5	Boat Trailer 5	TrailersTrains	1F3D44B5	00000000		Reboque de barco	0xE9C20F736C4ECA84
+trailerbox	Box Trailer	TrailersTrains	3D8BFBDC	00000000		Trailer	0x8AB3B730A31FA764
+trailercar	Car Trailer	TrailersTrains	C69DD688	00000000		Trailer	0x1AE7FB9402B19C09
+trailerfood	Food Trailer	TrailersTrains	809683A6	00000000		Trailer	0xC7D11853C8F8DDBD
+freightcar	Freight Car	TrailersTrains	3D6AAA9B	00000000		Trem de carga	0x9D6CE81487AAFE39
+freightgrain	Freight Container	TrailersTrains	3D6AAA9B	00000000		Trem de carga	0x64784D26585B4C19
+freighttrailer	Freight Trailer	TrailersTrains	D1ABB666	00000000			0x1D8B67FC5923E749
+freight	Freight Train	TrailersTrains	3D6AAA9B	00000000		Trem de carga	0x9C1EF98E53D915CF
+trailerfuel	Fuel Trailer	TrailersTrains	CAEACCEF	00000000		Trailer	0x4B07DB8965F39AB4
+trailergenerator	Generator Trailer	TrailersTrains	D6A84F6C	00000000		Trailer	0x482842F930E9CB85
+trailergooseneck	Gooseneck Trailer	TrailersTrains	26251896	00000000		Trailer	0x524EE43F28963650
+trailerjetfuel	Jet Fuel Trailer	TrailersTrains	EF778A73	00000000		Trailer	0xDB8CB92A4CBA3353
+trailerlivestock	Livestock Trailer	TrailersTrains	2E85A19D	00000000		Trailer	0x590D9A862B150F3B
+metromule	Metromule	TrailersTrains	3D6AAA9B	00000000		Trem de carga	0xFC6D3606FCE5C4B4
+metrotrain2	Metrotrain	TrailersTrains	33C9E158	00000000		Bonde metropolitano	0x0D9CA116D9C1B64A
+trailermotorbike	Motorbike Trailer	TrailersTrains	C8AD9F05	00000000		Trailer	0xDDAEB6DEB3F0CBDA
+quadtrailer	Quad Trailer	TrailersTrains	8BA251F2	00000000		Carreta quadrada	0x2E6077A8514A5F6C
+trailersmall	Small Trailer	TrailersTrains	5C27AA11	00000000		Trailer	0x7D26ACDBD3BCB481
+trailersmoker	Smoker Trailer	TrailersTrains	5C27AA11	00000000		Trailer	0xFD51227D82ADB62F
+trailertip	Tipper Trailer	TrailersTrains	C05DB7E1	00000000		Trailer	0x8FFF5E427EB5B1CE
+tankercar	TR5000	TrailersTrains	22EDDC30	2B29B7F6	XTRX	TR5000	0xDDED95FD84DEC483
+trailers	Trailers	TrailersTrains	5C27AA11	00000000		Trailer	0xFE29572E616C25AD
+traileruld1	ULD Trailer 1	TrailersTrains	08A1E122	00000000		Trailer	0x8970C692A0DAE75C
+traileruld2	ULD Trailer 2	TrailersTrains	F589BAF2	00000000		Trailer	0x15A062E3FD993486
+trailerwyman	Wyman Trailer	TrailersTrains	36E13B7A	00000000			0x7B4E1D9F1CB85552

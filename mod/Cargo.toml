@@ -1,0 +1,19 @@
+[package]
+name = "real-car-names"
+description = "Real Car Names: replaces the game's vehicle make and model names with their real-world names (VISE Luau script via PengVIn native mod ABI v1)"
+version = "0.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "../sdk/pengvin-mod" }
+vise-bridge = { path = "../vise-bridge" }
+
+[profile.quick]
+inherits = "release"
+lto = "off"
+incremental = true
