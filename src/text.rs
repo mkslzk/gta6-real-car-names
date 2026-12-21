@@ -3,7 +3,6 @@
 //! our copy. No VISE needed, no slot limit.
 
 use std::ffi::c_void;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
 use crate::pe::{Image, TextHooks};
@@ -145,10 +144,4 @@ impl TextLabels {
     pub fn base(&self) -> u64 {
         self.base
     }
-}
-
-/// Stops the keep thread on shutdown.
-pub static STOP: AtomicBool = AtomicBool::new(false);
-pub fn stopping() -> bool {
-    STOP.load(Ordering::Relaxed)
 }

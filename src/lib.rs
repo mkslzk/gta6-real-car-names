@@ -17,9 +17,7 @@ use std::collections::HashMap;
 use std::ffi::CString;
 use std::fs;
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock};
-use std::thread;
-use std::time::Duration;
+use std::sync::{Arc, Mutex, OnceLock};
 
 use pengvin_mod::{Host, LogLevel, NativeMod, declare_mod};
 
@@ -108,7 +106,17 @@ fn read_overrides(dir: &PathBuf) -> Vec<(u32, String)> {
 }
 
 struct RealCarNames {
-    _labels: Arc<TextLabels>,
+    labels: Arc<TextLabels>,
+    kept: Vec<(u32, usize)>,
+    state: Mutex<TickState>,
+}
+
+struct TickState {
+    is_set: Vec<bool>,
+    done: usize,
+    acc: f64,
+    tries: u32,
+    finished: bool,
 }
 
 impl NativeMod for RealCarNames {
@@ -147,60 +155,60 @@ impl NativeMod for RealCarNames {
             .into_iter()
             .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
             .collect();
-
-        let labels_thread = labels.clone();
-        thread::spawn(move || {
-            let total = kept.len();
-            let mut is_set = vec![false; total];
-            let mut done = 0usize;
-            let mut tries = 0u32;
-            while done < total {
-                if text::stopping() {
-                    return;
-                }
-                for (i, (h, words)) in kept.iter().enumerate() {
-                    if !is_set[i] && labels_thread.set(*h, *words as *const u8) {
-                        is_set[i] = true;
-                        done += 1;
-                    }
-                }
-                tries += 1;
-                if done == total {
-                    break;
-                }
-                if tries == 15 {
-                    log(
-                        LogLevel::Info,
-                        &format!("{done}/{total} labels set so far, still trying ({total} wanted)"),
-                    );
-                } else if tries % 50 == 0 {
-                    log(
-                        LogLevel::Info,
-                        &format!("{done}/{total} labels set so far, still trying"),
-                    );
-                }
-                thread::sleep(Duration::from_secs(2));
-            }
-            log(LogLevel::Info, &format!("done, all {total} labels set"));
-            loop {
-                if text::stopping() {
-                    return;
-                }
-                thread::sleep(Duration::from_secs(1));
-                labels_thread.keep();
-            }
-        });
-
-        Ok(Self { _labels: labels })
+        let n = kept.len();
+        Ok(Self {
+            labels,
+            kept,
+            state: Mutex::new(TickState {
+                is_set: vec![false; n],
+                done: 0,
+                acc: 0.0,
+                tries: 0,
+                finished: false,
+            }),
+        })
     }
 
     fn register(&self, _host: Host) -> Result<(), String> {
         Ok(())
     }
 
-    fn shutdown(&self) {
-        text::STOP.store(true, std::sync::atomic::Ordering::Relaxed);
+    /// Runs on the title's script thread - the only thread where the game's
+    /// text lookup can be called (it reads the thread's TEB through gs:).
+    fn tick(&self, _frame: u32, dt: f64, _player_ready: bool) {
+        let mut st = self.state.lock().unwrap();
+        st.acc += dt;
+        if !st.finished {
+            if st.acc < 0.25 {
+                return;
+            }
+            st.acc = 0.0;
+            for (i, (h, words)) in self.kept.iter().enumerate() {
+                if !st.is_set[i] && self.labels.set(*h, *words as *const u8) {
+                    st.is_set[i] = true;
+                    st.done += 1;
+                }
+            }
+            st.tries += 1;
+            if st.done == self.kept.len() {
+                st.finished = true;
+                log(LogLevel::Info, &format!("done, all {} labels set", self.kept.len()));
+            } else if st.tries == 15 || st.tries % 50 == 0 {
+                log(
+                    LogLevel::Info,
+                    &format!("{}/{} labels set so far, still trying", st.done, self.kept.len()),
+                );
+            }
+        } else {
+            if st.acc < 1.0 {
+                return;
+            }
+            st.acc = 0.0;
+            self.labels.keep();
+        }
     }
+
+    fn shutdown(&self) {}
 }
 
 declare_mod!(RealCarNames);
