@@ -69,13 +69,29 @@ for row in models:
         continue
     model_map[h] = real
 
-# Combined "Make Model" labels (the vehicle catalog and other lists show these).
-# data/combined.csv is exported once from the runtime text dump (texts.tsv):
-# every label whose text equals "Make Model" gets the real "Make Model".
+# Extra labels exported from the runtime text dump (data/labels_extra.csv):
+# every label whose text exactly names a make, a model or a combined "Make Model"
+# (umlaut/accent-insensitive), e.g. the three "Übermacht" labels and "Übermacht Cypher".
 full_map: dict[int, str] = {}
-with (ROOT / "data" / "combined.csv").open(newline="") as f:
+with (ROOT / "data" / "labels_extra.csv").open(newline="") as f:
     for r in csv.DictReader(f):
-        full_map[int(r["hash"], 16)] = r["real"].strip()
+        hi = int(r["hash"], 16)
+        kind, real = r["kind"].strip(), r["real"].strip()
+        if kind == "make":
+            if hi in make_map and make_map[hi] != real:
+                problems.append(f"extra make {hi:08X} conflict: {make_map[hi]!r} vs {real!r}")
+                continue
+            make_map[hi] = real
+        elif kind == "model":
+            if hi in model_map and model_map[hi] != real:
+                problems.append(f"extra model {hi:08X} conflict: {model_map[hi]!r} vs {real!r}")
+                continue
+            model_map[hi] = real
+        elif kind == "combined":
+            if hi in full_map and full_map[hi] != real:
+                problems.append(f"combined label {hi:08X} conflict: {full_map[hi]!r} vs {real!r}")
+                continue
+            full_map[hi] = real
 
 # A label used as both a make and a model name would fight itself.
 for h in set(make_map) & set(model_map):
@@ -87,6 +103,70 @@ for h in set(full_map) & (set(make_map) | set(model_map)):
 
 if problems:
     raise SystemExit("problems:\n  " + "\n  ".join(problems))
+
+
+def norm_name(s: str) -> str:
+    s = s.strip().lower()
+    for a, b in [("ü", "u"), ("ä", "a"), ("ö", "o"), ("ß", "ss"), ("é", "e"), ("è", "e"),
+                 ("ê", "e"), ("ç", "c"), ("í", "i"), ("á", "a"), ("ó", "o"), ("ú", "u"),
+                 ("ã", "a"), ("õ", "o")]:
+        s = s.replace(a, b)
+    return re.sub(r"\s+", " ", s)
+
+
+def model_part(gta_name: str, make: str) -> str:
+    name = gta_name.strip()
+    m = re.match(r"^'\d\d (.+)$", name)
+    if m:
+        name = m.group(1)
+    if make and norm_name(name).startswith(norm_name(make)):
+        name = name[len(make):].strip()
+    return name
+
+
+# Name index for user overrides: normalized GTA name -> label hashes.
+name_index: dict[str, set[int]] = {}
+
+
+def add_name(name: str, h: int) -> None:
+    k = norm_name(name or "")
+    if k and h:
+        name_index.setdefault(k, set()).add(h)
+
+
+for row in makes:
+    make = row["make"].strip()
+    if make and make in by_make:
+        add_name(make, int(by_make[make]["make_label"], 16))
+
+for row in models:
+    model = row["model"].strip()
+    v = by_model.get(model)
+    if not v:
+        continue
+    h = int(v["label"], 16)
+    if v["pt_text"]:
+        add_name(v["pt_text"], h)
+    add_name(model_part(v["gta_name"], v["make"]), h)
+
+with (ROOT / "data" / "labels_extra.csv").open(newline="") as f:
+    for r in csv.DictReader(f):
+        hi = int(r["hash"], 16)
+        kind, source = r["kind"].strip(), r["source"].strip()
+        if kind == "make":
+            add_name(source, hi)
+        elif kind == "model":
+            v = by_model.get(source)
+            if v:
+                if v["pt_text"]:
+                    add_name(v["pt_text"], hi)
+                add_name(model_part(v["gta_name"], v["make"]), hi)
+        elif kind == "combined":
+            v = by_model.get(source)
+            if v:
+                add_name(v["gta_name"], hi)
+                if v["pt_text"]:
+                    add_name(f"{v['make']} {v['pt_text']}", hi)
 
 lines = []
 for h in sorted(make_map):
@@ -100,11 +180,17 @@ lines = []
 for h in sorted(full_map):
     lines.append(f"\t[0x{h:08X}] = {luau_str(full_map[h])},")
 full_lines = "\n".join(lines)
+lines = []
+for k in sorted(name_index):
+    hs = ", ".join(f"0x{h:08X}" for h in sorted(name_index[k]))
+    lines.append(f"\t[{luau_str(k)}] = {{ {hs} }},")
+names_lines = "\n".join(lines)
 
 template = (ROOT / "tools" / "real_car_names.template.luau").read_text()
 out = (template.replace("-- @@MAKES@@", make_lines).replace("-- @@MODELS@@", model_lines)
-       .replace("-- @@FULLS@@", full_lines))
+       .replace("-- @@FULLS@@", full_lines).replace("-- @@NAMES@@", names_lines))
 OUT.write_text(out)
 
-print(f"wrote {OUT.relative_to(ROOT)}: {len(make_map)} make, {len(model_map)} model, {len(full_map)} combined labels")
+print(f"wrote {OUT.relative_to(ROOT)}: {len(make_map)} make, {len(model_map)} model, {len(full_map)} combined labels, "
+      f"{len(name_index)} override names")
 print(f"vehicles with a real model name: {len({m['model'].strip() for m in models if m['model'].strip()})} of {len(veh)}")
