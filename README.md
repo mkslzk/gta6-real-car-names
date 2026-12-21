@@ -13,7 +13,7 @@ Replaces the fictional vehicle **make** and **model** names of GTA VI with their
 | Pfister Comet S2 | **Porsche 911 (992)** |
 | Vapid Dominator | **Ford Mustang** |
 | Grotti Cheetah (1995) | **Ferrari Testarossa** |
-| … | 55 makes, 176 models, 278 combined labels = **749 text labels** |
+| … | 55 makes, 256 models, 321 combined labels = **963 text labels**, each real model with its year/generation (e.g. Corvette C8 (2020), Ram 1500 (2. Gen, 1995)) |
 
 It changes the names everywhere the game shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts.
 
@@ -53,8 +53,8 @@ replaces `vise.ini`, the next start raises the limit again.
 The VISE log (`~/.local/share/PengVIn/mods/.pengvin/logs/vise.log`) shows:
 
 ```
-real_car_names: loaded, 140 make + 331 model + 278 combined labels (588 names), 0 overrides
-real_car_names: done, all 749 labels set
+real_car_names: loaded, 140 make + 502 model + 321 combined labels (719 names), 0 overrides
+real_car_names: done, all 963 labels set
 ```
 
 **Toggle off:** switch it off in the Launcher. Labels already set stay until the game exits (VISE restores the game's words on restart). Restart the game to get the original names back.
@@ -66,8 +66,8 @@ The game shows vehicle names as **text labels** (a joaat hash → words). VISE's
 | Group | Labels | Example |
 |---|---|---|
 | `MAKES` | 140 | `9F5DEAEA` Übermacht → BMW (all three "Übermacht" labels) |
-| `MODELS` | 331 | `1044926F` Tempesta → Huracán |
-| `FULLS` | 278 | `0D9F285D` Pegassi Tempesta → Lamborghini Huracán, `79E49649` Übermacht Cypher → BMW M2 |
+| `MODELS` | 502 | `1044926F` Tempesta → Huracán |
+| `FULLS` | 321 | `0D9F285D` Pegassi Tempesta → Lamborghini Huracán, `79E49649` Übermacht Cypher → BMW M2 |
 
 Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) (`data/vehicles.tsv`, `data/texts.tsv`, Xbox 1.0.2.1, read from the running game). Vehicle list and English GTA names: `crates/pengvin-mod/src/vehicles.rs` from the PengVIn checkout. Labels are language-independent, so the script works in every game language.
 
@@ -128,7 +128,7 @@ The `.so` is only a VISE bridge: `src/lib.rs` registers `scripts/` with VISE (vi
 raises the `vise.ini` label limit once. Install by copying `mod.toml`, the `.so` and `scripts/` into
 `~/.local/share/PengVIn/mods/real-car-names/`.
 
-## Limits (v0.0.3)
+## Limits (v0.0.4)
 
 - **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce** (Jubilee → Cullinan, Windsor Drop → Dawn), so helicopters and jets from that make read "Rolls-Royce …" too.
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.

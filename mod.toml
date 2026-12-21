@@ -1,5 +1,5 @@
 name = "Real Car Names"
-version = "0.0.3"
+version = "0.0.4"
 author = "mkslzk"
 description = "Replaces GTA VI vehicle make and model names with their real-world names (Pegassi Tempesta -> Lamborghini Huracán). Needs VISE."
 library = "libreal_car_names.so"

@@ -1,178 +1,257 @@
 model,real,confidence,note
-zorrusso,Zerouno,high,Italdesign Zerouno
-tempesta,Huracán,high,
-vitello,Aventador,high,
-furia,Battista,high,Pininfarina Battista
-emerus,Senna,high,
-thrax,Divo,high,
-elegy,Skyline GT-R,high,R32
-banshee,Viper,high,
-carbonizzare,California,high,
-italirsx,SF90 Stradale,high,
-coquette,Corvette C7,high,
-coquette4,Corvette C8,high,
-jugular,XE SV Project 8,high,
-cometretro,911 (930),high,
-comet7,911 (992),high,
-growler,718 Cayman,high,
-neon,Taycan,medium,
-devanity,Eldorado,high,1959
-manana,Eldorado,medium,1977; Quelle nennt auch Buick LeSabre
-impaler6,Impala,high,1980
-mambagt,Daytona,high,Shelby Daytona Coupe
-parkland,Estate,medium,Buick Estate 1971
-cheetah2,Testarossa!,high,
-coquette2,Corvette C2,high,
-infernus2,Diablo,high,
-wymankitcar,Kit Car,high,Kellison J4
-woodland,LeBaron,high,Town & Country Wagon
-sungrazer,Comet,high,Mercury Comet 1961
-sentinelclassic2,M3 (E30),high,
-stanier55,Fairlane,high,
-lasso,Reatta,high,
-buccaneer,Riviera,high,
-gauntlet5,Charger,medium,1969 Gauntlet Custom; Gauntlet Classic = Challenger
-gauntlet4,Challenger SRT Demon,high,
-stallion,Cutlass,high,
-tulip,Chevelle,high,
-tulip2,Malibu,high,
-vamos,Nova,high,
-chino,Continental,high,1965 Lincoln Continental
-phoenix,Firebird,high,Trans Am
-ruiner,Firebird,high,Trans Am
-deviant,Javelin,high,AMC Javelin
-dominator,Mustang,high,
-dominatorclassic,Mustang,high,1965
-dominator9,Mustang,high,2018+ / GT
-emperor,Brougham,medium,Cadillac de Ville / Brougham
-hermes,Eight,high,Mercury Eight 1949
-primo,Bonneville,high,80s Pontiac Bonneville
-vstr,CTS-V,high,
-paragon,Continental GT,high,
-schafters,S-Klasse,high,Mike: Schafter S = S-Klasse (nicht C-Klasse)
-schafter3,S-Klasse V12,high,V12-Variante der S-Klasse
-schutzen,Maybach 6,high,Vision Mercedes-Maybach 6
-greta,Jetta,high,
-bogan,Stratus,high,Chrysler Sebring / Dodge Stratus
-buffalo,Charger,high,2007
-buffalo6,Charger,high,2019
-jubilee,Cullinan,high,
-windsor2,Dawn,high,Rolls-Royce Dawn
-raiden,Model S,high,
-akane,Sonic,high,
-meritlx,Impala,high,10. Gen 2020
-impaler5,Impala SS,high,1994-96
-vigero3,Camaro ZL1,high,6. Gen Convertible
-blista2,CRX,high,1. Gen
-chavosxs,Accord,high,10. Gen
-sugoi,Civic Type R,high,FK8
-arcturus,Mark VIII,high,
-sultan,IS,medium,Lexus IS / Lancer Evo / Impreza
-vectre,RC F,high,
-fr36,G35,high,Infiniti G35 V35
-asterope2,Camry,high,XV30
-feroci,GS 300,high,
-futo,AE86,high,
-intruder,Q45,high,Infiniti Q45 / I30
-penumbra,Eclipse,high,
-penumbraff,Eclipse,high,2. Gen
-drafter,RS5,high,
-animus,RS7,high,
-tailgater2,RS3,high,
-pmp700,300C,high,
-willard,Regal,high,Buick Regal 6. Gen
-zion2,M6 (E63),high,
-cypher,M2,high,F87
-dominator7,Mustang Cobra R,high,New Edge
-hustler,Coupe,high,1932 Ford Coupe
-lowline,Taurus,high,
-slamvan,F-100,high,1956
-stanier,Crown Victoria,high,1998
-stanierg2,Crown Victoria,high,
-grouse,Skylark,high,6. Gen
-cavalcade3,Escalade-V,high,2023
-hellion,Patrol,high,Nissan Patrol Safari Y60
-dubsta,G-Klasse,high,
-xls,GLS,high,
-bison,Ram 1500,high,4. Gen
-bison1800,Ram 1500,high,DT
-bison3800,Ram 3500,high,
-bison900,Ram,high,2. Gen 1995
-dorado,Durango,high,1. Gen
-gresleyxt,Durango,high,3. Gen
-crawler,Scrambler,high,Jeep CJ-8
-kamacho,Crew Chief 715,high,Jeep Concept
-declasse500,Task Force,high,1955
-bobcatxl,C/K,high,1984
-granger,Suburban,high,
-granger3600lx,Suburban,high,2015-20
-picador,El Camino,high,1972
-rancher,S-10 Blazer,medium,1986
-walton,C10,medium,1981
-yosemite,C10,high,1967
-yosemite1500,Silverado 1500,high,
-landstalker2,Navigator L,high,4. Gen
-baller2,Range Rover,high,
-baller8,Range Rover,high,L460
-allander,RAV4,high,5. Gen
-contender,Tundra,medium,
-rebel,Hilux,high,1984
-toros,Urus,high,
-astron,Macan,high,
-reblagts,X5,high,4. Gen
-aleutian,Expedition,high,4. Gen
-caracara4x4,F-150 Raptor,high,2. Gen
-ganado,Ranchero,medium,1970
-montagne,Explorer,high,6. Gen
-montagnepu,Explorer Sport Trac,high,
-montagnexl,Explorer,high,2. Gen
-reclaimer,Ranger,high,2019-23
-reclaimerclassic,F-Series,high,1970
-riataclassic,Bronco,high,1. Gen 1970
-sandking_4dr,Super Duty,high,3. Gen
-sandkingxt,F-450 Super Duty,high,
-bandito,Dune Buggy,medium,VW Dune Buggy
-bison4,Ram,high,2. Gen 1995
-swamp,Swamp Buggy,high,Palm Beach Swamp Buggy
-mesa,Wrangler,high,
-verus,Sportsman,high,Polaris Sportsman
-dominatorbuggy,Mustang Buggy,high,1967
-bfinjection4,Baja Bug,high,1973
-blast,Ranger,high,Polaris Ranger
-outlaw,Maverick X3,high,Can-Am Maverick X3
-blazer4,YFZ450,medium,Yamaha YFZ450
-marshall,Super Duty,high,4. Gen
-spritz,Sprinter,high,
-minivan,Grand Caravan,high,
-youga2,Ram Van,high,1974
-yougaxl,Ram Van,high,1979
-boxville,Step Van,high,GMC Step Van
-rentalbus,Express,high,1996-2002
-bus2,Xcelsior,high,New Flyer Xcelsior
-coach,Renaissance,high,MCI Renaissance
-burrito,Express,high,1998
-vivanite,Sienna,high,4. Gen
-journey,Pace Arrow,high,1978
-rumpo,E-Series,high,
-shifter,Transit,high,
-shuttle,Transit Custom,high,
-speedo,Express,high,
-moocher,Southwind,high,1983
-trotter,Rose Air,medium,Rexhall Rose Air
-double,CBR,high,Honda CBR
-enduro,XL350,medium,1972
-manchez,KTM 500,high,
-sanchez,YZ450F,high,
-carbonrs,1199 Panigale,high,
-nimbe,BWs 125,high,
-alvinov1,Panigale V2,high,
-esskey,Scrambler,high,
-lectro,Streetfighter,high,
-ragno,Vespa,high,
-fcr,R100,high,BMW R100
-cliffhanger,XR-750,high,1972
-nightblade2,Night Rod Special,high,
-sovereign107,Road King,high,
-zombieb,Fat Bob,high,
-riata,Bronco,medium,6. Gen; Riata '70 = 1. Gen
-taco,Step Van,medium,Chevy/GMC Step Van
+zorrusso,Zerouno (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tempesta,Huracán (2014),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vitello,Aventador (2011),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+furia,Battista (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+emerus,Senna (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+thrax,Divo (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+elegy,"Skyline GT-R (R32, 1989)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+banshee,Viper (2013),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+carbonizzare,California (2008),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+italirsx,SF90 Stradale (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+coquette,Corvette C7 (2014),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+coquette4,Corvette C8 (2020),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+jugular,XE SV Project 8 (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cometretro,"911 (930, 1988)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+comet7,"911 Turbo S Cabriolet (992, 2019)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+growler,718 Cayman GT4 (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+neon,Taycan (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+devanity,Eldorado (1959),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+manana,Eldorado (1977),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+impaler6,"Impala (6. Gen, 1980)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mambagt,Daytona Coupe (1964),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+parkland,Estate (1971),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cheetah2,Testarossa (1984),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+coquette2,Corvette C2 (1964),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+infernus2,Diablo (1996),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+wymankitcar,Kellison J4 (1960),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+woodland,LeBaron (1986),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sungrazer,Mercury Comet (1961),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sentinelclassic2,"M3 (E30, 1986)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+stanier55,Fairlane (1955),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+lasso,Reatta (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+buccaneer,Riviera (1965),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+gauntlet5,"Challenger (1. Gen, 1969)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+gauntlet4,Challenger SRT Demon (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+stallion,Cutlass (1968),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tulip,Chevelle (1972),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tulip2,"Malibu (4. Gen, 1978)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vamos,Nova (1974),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+chino,Continental (1965),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+phoenix,"Firebird (2. Gen, 1977)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ruiner,Trans Am (1982),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+deviant,Javelin (1972),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+transgressor,Cougar (1970),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dominator,"Mustang (S550, 2015)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dominatorclassic,Mustang (1965),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dominator9,Mustang GT (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+emperor,Brougham (1985),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+hermes,Eight (1949),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+primo,Bonneville (1987),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vstr,CTS-V (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+paragon,Continental GT (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+schafters,S-Klasse (2020),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+schafter3,S-Klasse V12 (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+schutzen,Maybach 6 (2016),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+greta,Jetta (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bogan,"Stratus (2. Gen, 2001)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+buffalo,Charger (2007),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+buffalo6,Charger (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+jubilee,Cullinan (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+windsor2,Dawn (2016),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+raiden,Model S (2012),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+akane,Sonic (2011),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+meritlx,"Impala (10. Gen, 2014)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+impaler5,Impala SS (1995),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vigero3,"Camaro ZL1 (6. Gen, 2016)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+blista2,"CRX (1. Gen, 1985)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+chavosxs,"Accord (10. Gen, 2018)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sugoi,"Civic Type R (FK8, 2017)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+arcturus,Mark VIII (1993),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sultan,IS (1998),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vectre,RC F (2014),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+fr36,"G35 (V35, 2002)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+asterope2,"Camry (XV30, 2001)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+feroci,GS 300 (1998),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+futo,AE86 (1985),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+intruder,Q45 (1989),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+penumbra,Eclipse (1995),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+penumbraff,"Eclipse (2. Gen, 1997)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+drafter,RS5 (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+animus,"RS7 (2. Gen, 2013)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tailgater2,RS3 (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+pmp700,"300C (2. Gen, 2011)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+willard,"Regal (6. Gen, 2009)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+zion2,"M6 (E63, 2006)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cypher,"M2 (F87, 2015)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dominator7,Mustang SVT Cobra R (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+hustler,Coupe (1932),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+lowline,Taurus (2013),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+slamvan,F-100 (1956),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+stanier,Crown Victoria (1998),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+stanierg2,Crown Victoria (2011),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+grouse,"Skylark (6. Gen, 1992)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cavalcade3,Escalade-V (2023),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+hellion,"Patrol (Y60, 1995)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dubsta,G-Klasse (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+xls,GLS (2016),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bison,"Ram 1500 (4. Gen, 2009)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bison1800,"Ram 1500 (DT, 2019)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bison3800,Ram 3500 (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bison900,"Ram 1500 (2. Gen, 1995)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dorado,"Durango (1. Gen, 1998)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+gresleyxt,"Durango (3. Gen, 2011)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+crawler,"Scrambler (CJ-8, 1982)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+kamacho,Crew Chief 715 (2016),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+declasse500,Task Force (1955),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bobcatxl,C/K (1984),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+granger,Suburban (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+granger3600lx,Suburban (2020),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+picador,El Camino (1972),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rancher,S-10 Blazer (1986),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+walton,C10 (1981),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+yosemite,C10 (1967),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+yosemite1500,Silverado 1500 (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+landstalker2,"Navigator L (4. Gen, 2018)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+baller2,Range Rover (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+baller8,"Range Rover (L460, 2022)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+allander,"RAV4 (5. Gen, 2019)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+contender,Tundra (2022),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rebel,Hilux (1984),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+toros,Urus (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+astron,Macan (2019),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+reblagts,"X5 (4. Gen, 2019)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+aleutian,"Expedition (4. Gen, 2018)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+caracara4x4,"F-150 Raptor (2. Gen, 2017)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ganado,Ranchero (1970),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+montagne,"Explorer (6. Gen, 2020)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+montagnepu,Explorer Sport Trac (2001),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+montagnexl,"Explorer (2. Gen, 1995)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+reclaimer,"Ranger (T6, 2019)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+reclaimerclassic,F-Series (1970),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+riata,"Bronco (6. Gen, 2021)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+riataclassic,"Bronco (1. Gen, 1970)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sandking_4dr,"Super Duty (3. Gen, 2011)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sandkingxt,F-450 Super Duty (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bandito,Dune Buggy (1977),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bison4,"Ram 1500 (2. Gen, 1995)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+swamp,Swamp Buggy (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mesa,"Wrangler (YJ, 1992)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+verus,"Sportsman (MV850, 2015)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dominatorbuggy,Mustang Buggy (1967),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bfinjection4,Baja Bug (1973),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+blast,"Ranger (Polaris, 2018)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+outlaw,Maverick X3 (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+blazer4,YFZ450 (2004),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+marshall,"Super Duty (4. Gen, 2017)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+spritz,"Sprinter (2. Gen, 2006)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+minivan,Grand Caravan (2008),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+youga2,Ram Van (1974),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+yougaxl,"Ram Van (2. Gen, 1979)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+boxville,Step Van (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rentalbus,Express (1996),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+taco,Step Van (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+burrito,Express (1998),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+vivanite,"Sienna (4. Gen, 2021)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+journey,Pace Arrow (1979),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rumpo,E-Series (2003),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+shifter,Transit (2014),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+shuttle,Transit Custom (2013),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+speedo,Express (2003),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+airbus,Cobus 3000 (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bus2,Xcelsior (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+coach,Renaissance (1996),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+moocher,Southwind (1983),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+trotter,Rose Air (1995),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mobilityscooter,Pride Maxima 3 (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+double,CBR (2004),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+enduro,XL350 (1972),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tribike,Pinarello Dogma (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+manchez,KTM 500 (2012),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sanchez,YZ450F (2006),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+carbonrs,1199 Panigale (2012),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+nimbe,BWs 125 (2009),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sfb1000,GSX-R1000 (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+alvinov1,Panigale V2 (2020),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+esskey,Scrambler (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+lectro,Streetfighter (2009),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+eboost,BIRD One (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ragno,"Vespa (LX, 2005)",high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+fcr,R100 (1976),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cliffhanger,XR-750 (1972),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+nightblade2,Night Rod Special (2006),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sovereign107,Road King (1994),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+zombieb,Fat Bob (2008),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+airgator,Diamondback Airboat (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bombora,Contender 25 (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+calder,Horizon PC60 (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+marquis,Adjutor Yachts (2002),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+shasa,Sea Ray 350 (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+torlan,Azimut Atlantis 45 (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+yakuruna,Riva 86 Domino (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+clarion,Cigarette 38 Top Gun (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+kayak,Crescent Kayak (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dinghy,RIB (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+nepa,Highfield Sport 900 (2020),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+flatdeck,De Hoop Brion (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+seashark,Sea-Doo RXT (2009),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+lurepredator,Contender 25T (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tao,Crownline 275 SS (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cretacean,Shrimp 82 IQF (1998),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+hemming,Steiger Craft 31 (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rhode,Contender 39ST (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+seaenchantress,Crusader Boats (2005),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+azure,Sea-Doo Spark (2014),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+sedna,Sea-Doo RXT-X 300 (2018),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+squalo,Speedboat (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+speeder700gt,Coeur 290 Nighthawk (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+buzzard,MH-6 Little Bird (1980),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+maverick,Bell 206L (1975),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+swift,AW109 (1971),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+volatus,H160 (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+seasparrow,Sikorsky S-300 (1964),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+supervolito,EC145 (2002),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+duster,Stearman Model 75 (1934),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+shamal,Learjet 45 (1995),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mallard,Extra EA-300 (1988),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mammatus,Cessna 172 (1956),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+nimbus,Cessna Citation X (1996),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dodo,DHC-2 Beaver (1947),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+216cstreamer,DHC-6 Twin Otter (1965),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+riot,Lenco BEAR (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+polmav,AS350 (1974),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+valkyrie,UH-1Y Venom (2008),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+crake,Airbus H120 (1995),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ambulance,Express 3500 (2003),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+apc,Stryker (2002),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+brigade,Caiman (2009),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+cargobob,CH-53K King Stallion (2008),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+lazer,F-16 (1978),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rhino,M1 Abrams (1980),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ambulance2,Express 3500 (2003),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+stockade,International 4700 (1999),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+patriot3,Hummer H1 (1992),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+firetruk2,Pierce Arrow XT (2012),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+digger,CAT 320 (2015),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+ripley,SCHOPF F300 (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+biff,Kenworth T800 (1987),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+hauler,Freightliner (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tiptruck,Kodiak (1980),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+dump,CAT 789C (1999),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+furrowtc2350,New Holland TS6 (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+airtug,Clark CT30 (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+bulldozer,CAT 963D (2005),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+benson,International 4700 (1997),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+towtruck,International S-Series (1980),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+tractor2,John Deere 7810 (1999),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+mb210,Freightliner M2 (2001),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+phantom3,GMC General (1981),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+rubble,Peterbilt 359 (1970),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+forklift,Yale GLP060VX (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+caddy,Club Car (2010),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+caddy2,Club Car DS (1982),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+iota,Isuzu Elf (2000),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+packer,International 9000 (1994),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+telehandler,Telehandler (2016),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+guardiantx2,Super Duty (2017),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
+freight,EMD (1990),high,recherchiert 2026-12-21 (gtapoint/gtabase/gtabites)
