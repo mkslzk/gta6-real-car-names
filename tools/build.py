@@ -172,6 +172,22 @@ all_labels: dict[int, str] = {}
 for m in (make_map, model_map, full_map):
     all_labels.update(m)
 
+# Labels the game never resolves (data/nonexistent.txt): the running title's find_entry
+# returns null for them, so setting them is pointless and only feeds a retry loop.
+not_loaded: set[int] = set()
+nl_path = ROOT / "data" / "nonexistent.txt"
+if nl_path.exists():
+    for line in nl_path.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        for tok in line.split():
+            not_loaded.add(int(tok, 16))
+for h in not_loaded:
+    all_labels.pop(h, None)
+for k in list(name_index):
+    name_index[k] = {h for h in name_index[k] if h not in not_loaded}
+    if not name_index[k]:
+        del name_index[k]
+
 
 def rust_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -192,4 +208,4 @@ lines.append("];")
 OUT.write_text("\n".join(lines) + "\n")
 
 print(f"wrote {OUT.relative_to(ROOT)}: {len(all_labels)} labels ({len(make_map)} make, {len(model_map)} model, "
-      f"{len(full_map)} combined), {len(name_index)} override names")
+      f"{len(full_map)} combined), {len(name_index)} override names, {len(not_loaded)} skipped as not loaded")
