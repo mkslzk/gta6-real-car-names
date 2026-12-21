@@ -41,14 +41,13 @@ vendored in the repo, so nothing else is needed.
 
 ### First start
 
-1. Start PengVIn once. On load the mod raises VISE's text-label limit in
-   `~/.local/share/PengVIn/mods/vise/vise.ini` (749 labels; VISE's default is 256) and logs
-   `real-car-names: set VISE text_label_max_overrides = 1024 in … - restart PengVIn once to apply`.
-2. Restart PengVIn once (VISE reads `vise.ini` at its own start), then switch **Real Car Names**
-   on in the Launcher → Mods page.
+Nothing to configure: the mod raises VISE's text-label limit itself. It has no `requires = ["vise"]`
+on purpose, so PengVIn loads it **before** VISE (mods load in id order, `gta6-…` before `vise`):
+on load it writes `text_label_max_overrides = 1024` into `~/.local/share/PengVIn/mods/vise/vise.ini`,
+then VISE starts and reads the raised limit in the same run. If a VISE mod update replaces
+`vise.ini`, the next start writes it again.
 
-No manual config edit is needed — the mod writes the `vise.ini` keys itself. If a VISE mod update
-replaces `vise.ini`, the next start raises the limit again.
+Just switch **Real Car Names** on in the Launcher → Mods page (VISE must be enabled).
 
 The VISE log (`~/.local/share/PengVIn/mods/.pengvin/logs/vise.log`) shows:
 
@@ -128,7 +127,7 @@ The `.so` is only a VISE bridge: `src/lib.rs` registers `scripts/` with VISE (vi
 raises the `vise.ini` label limit once. Install by copying `mod.toml`, the `.so` and `scripts/` into
 `~/.local/share/PengVIn/mods/real-car-names/`.
 
-## Limits (v0.0.4)
+## Limits (v0.0.5)
 
 - **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce** (Jubilee → Cullinan, Windsor Drop → Dawn), so helicopters and jets from that make read "Rolls-Royce …" too.
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
