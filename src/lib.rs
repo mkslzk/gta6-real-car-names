@@ -193,20 +193,36 @@ impl NativeMod for RealCarNames {
             if st.done == self.kept.len() {
                 st.finished = true;
                 log(LogLevel::Info, &format!("done, all {} labels set", self.kept.len()));
-            } else if st.tries == 15 || st.tries % 50 == 0 {
-                let mut sample: Vec<String> = Vec::new();
+            } else if st.tries == 15 {
+                let mut all: Vec<String> = Vec::new();
                 for (i, (h, _)) in self.kept.iter().enumerate() {
-                    if !st.is_set[i] && sample.len() < 12 {
-                        sample.push(format!("{h:08X}"));
+                    if !st.is_set[i] {
+                        all.push(format!("{h:08X}"));
                     }
                 }
                 log(
                     LogLevel::Info,
                     &format!(
-                        "{}/{} labels set so far, still trying (e.g. {})",
+                        "{}/{} labels set so far; missing ({}): {}",
                         st.done,
                         self.kept.len(),
-                        sample.join(" ")
+                        all.len(),
+                        all.join(" ")
+                    ),
+                );
+            } else if st.tries % 50 == 0 && st.tries < 300 {
+                log(
+                    LogLevel::Info,
+                    &format!("{}/{} labels set so far, still trying", st.done, self.kept.len()),
+                );
+            }
+            if st.tries >= 300 && !st.finished {
+                st.finished = true;
+                log(
+                    LogLevel::Info,
+                    &format!(
+                        "{} labels never loaded by the game, stopping retries (set + keep only)",
+                        self.kept.len() - st.done
                     ),
                 );
             }
