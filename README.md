@@ -23,20 +23,32 @@ This is the **PengVIn-native** counterpart of *Real Brands* (Vodka `.asi`), *Rea
 
 - PengVIn (native Linux, unstable channel), game build **1.0.2.1**
 - **VISE** installed and enabled
-- `~/.local/share/PengVIn/mods/vise/vise.ini` with room for 749 label overrides (default is 256):
-
-```ini
-[vise]
-text_label_max_overrides = 1024
-text_label_store_kib = 512
-```
+- Rust/cargo when installing from source (the PengVIn Mod Browser builds the mod itself)
 
 ## Install
 
-1. Download `real-car-names-v0.2.0.zip` from [Releases](../../releases/latest).
+### As a PengVIn source (recommended, builds from source)
+
+In PengVIn: **Mods → Sources → add** `https://github.com/mkslzk/gta6-real-car-names`, then install
+**Real Car Names** from the browser. The launcher clones the repo and builds it with cargo
+(`cargo build --release --locked -p real-car-names`); `sdk/pengvin-mod` and `vise-bridge` are
+vendored in the repo, so nothing else is needed.
+
+### From the release ZIP
+
+1. Download `real-car-names-v0.0.3.zip` from [Releases](../../releases/latest).
 2. Extract the `real-car-names` folder into `~/.local/share/PengVIn/mods/`.
-3. Add the label limit above to `vise.ini` (one time, needed by any script with many labels).
-4. Restart PengVIn and switch **Real Car Names** on in the Launcher → Mods page.
+
+### First start
+
+1. Start PengVIn once. On load the mod raises VISE's text-label limit in
+   `~/.local/share/PengVIn/mods/vise/vise.ini` (749 labels; VISE's default is 256) and logs
+   `real-car-names: set VISE text_label_max_overrides = 1024 in … - restart PengVIn once to apply`.
+2. Restart PengVIn once (VISE reads `vise.ini` at its own start), then switch **Real Car Names**
+   on in the Launcher → Mods page.
+
+No manual config edit is needed — the mod writes the `vise.ini` keys itself. If a VISE mod update
+replaces `vise.ini`, the next start raises the limit again.
 
 The VISE log (`~/.local/share/PengVIn/mods/.pengvin/logs/vise.log`) shows:
 
@@ -104,11 +116,18 @@ python3 tools/build.py           # writes scripts/real_car_names.luau, checks fo
 
 Real-life matches are community identifications (gtapoint.com, gtabites.com, thegta6map.com, GTA Wiki, GTA V knowledge); Rockstar never names real cars. `confidence` marks how sure a match is (`high` / `medium`).
 
-## Building the native bridge (optional)
+## Build from source
 
-The `.so` in the release is only a VISE bridge — it registers `scripts/` with VISE (`mod/src/lib.rs`, `GenericViseMod` from `vise-bridge`). To build it yourself, see [`mod/README.md`](mod/README.md).
+```bash
+cargo build --release --locked -p real-car-names   # -> target/release/libreal_car_names.so
+cargo test --release -p real-car-names             # vise.ini logic tests
+```
 
-## Limits (v0.2.0)
+The `.so` is only a VISE bridge: `src/lib.rs` registers `scripts/` with VISE (via `vise-bridge`) and
+raises the `vise.ini` label limit once. Install by copying `mod.toml`, the `.so` and `scripts/` into
+`~/.local/share/PengVIn/mods/real-car-names/`.
+
+## Limits (v0.0.3)
 
 - **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce** (Jubilee → Cullinan, Windsor Drop → Dawn), so helicopters and jets from that make read "Rolls-Royce …" too.
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
@@ -117,8 +136,8 @@ The `.so` in the release is only a VISE bridge — it registers `scripts/` with 
 
 ## License and credits
 
-- Script, data and tooling: **MIT** (see `LICENSE`).
-- Native bridge `mod/` links [vise-bridge](https://git.gtahub.st/giritsu/pengvin-community-mods) (GPL-3.0-or-later) and is therefore **GPL-3.0-or-later**. See `THIRD-PARTY.md`.
+- Script, data and tooling: **MIT** (see `LICENSE`); the native bridge links `vise-bridge` (GPL-3.0-or-later).
+- The mod (and the vendored `sdk/pengvin-mod` + `vise-bridge`) is **GPL-3.0-or-later**. See `THIRD-PARTY.md`.
 - Credits: shyncf-source (runtime hashes), letilav0 (VISE), PengVIn contributors (`pengvin-mod` SDK, `vise-bridge`), and the community mapping sources above.
 
 No game files are included. You need your own copy of the game. Offline single-player only.

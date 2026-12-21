@@ -1,0 +1,57 @@
+[package]
+name = "real-car-names"
+description = "Real Car Names: VISE Luau mod replacing the game's vehicle make, model and combined name labels with their real-world names, for PengVIn (native Linux mod ABI v1)"
+version = "0.0.3"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "sdk/pengvin-mod" }
+vise-bridge = { path = "vise-bridge" }
+
+[workspace]
+resolver = "3"
+members = ["sdk/pengvin-mod", "vise-bridge"]
+
+[workspace.package]
+version = "0.2.3"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+pengvin-mod = { path = "sdk/pengvin-mod" }
+serde_json = "1.0.154"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "allow"
+mem_forget = "warn"
+lossy_float_literal = "warn"
+unchecked_time_subtraction = "warn"
+map_err_ignore = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+let_underscore_future = "warn"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+debug = "line-tables-only"
+lto = "thin"
+
+[profile.quick]
+inherits = "release"
+lto = "off"
+incremental = true
