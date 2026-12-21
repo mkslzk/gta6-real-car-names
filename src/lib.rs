@@ -9,6 +9,7 @@
 //! Own names: `overrides.txt` next to the `.so` (one `GTA name = Real name`
 //! per line, `#` comments), then restart PengVIn.
 
+mod dispatch;
 mod labels;
 mod pe;
 mod text;
@@ -156,6 +157,11 @@ impl NativeMod for RealCarNames {
             .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
             .collect();
         let n = kept.len();
+        let patched = dispatch::find_and_patch();
+        log(
+            LogLevel::Info,
+            &format!("dispatch: {patched} callout strings patched"),
+        );
         Ok(Self {
             labels,
             kept,
@@ -232,6 +238,7 @@ impl NativeMod for RealCarNames {
             }
             st.acc = 0.0;
             self.labels.keep();
+            dispatch::keep();
         }
     }
 
