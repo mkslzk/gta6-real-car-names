@@ -108,6 +108,7 @@ fn read_overrides(dir: &PathBuf) -> Vec<(u32, String)> {
 struct RealCarNames {
     labels: Arc<TextLabels>,
     kept: Vec<(u32, usize)>,
+    dir: PathBuf,
     state: Mutex<TickState>,
 }
 
@@ -129,6 +130,7 @@ struct TickState {
     unique_done: usize,
     unique_failed: usize,
     unique_logged: bool,
+    dumped: bool,
     finished: bool,
 }
 
@@ -180,9 +182,14 @@ impl NativeMod for RealCarNames {
             })
             .collect();
         let unique_total = unique.len();
+        log(
+            LogLevel::Info,
+            &format!("unique: {unique_total} variant names queued"),
+        );
         Ok(Self {
             labels,
             kept,
+            dir,
             state: Mutex::new(TickState {
                 is_set: vec![false; n],
                 done: 0,
@@ -193,6 +200,7 @@ impl NativeMod for RealCarNames {
                 unique_done: 0,
                 unique_failed: 0,
                 unique_logged: unique_total == 0,
+                dumped: false,
                 finished: false,
             }),
         })
@@ -207,26 +215,23 @@ impl NativeMod for RealCarNames {
     fn tick(&self, _frame: u32, dt: f64, _player_ready: bool) {
         let mut st = self.state.lock().unwrap();
         st.acc += dt;
-        if st.finished {
-            if st.acc < 1.0 {
-                return;
-            }
-            st.acc = 0.0;
-            self.labels.keep();
-            return;
-        }
         if st.acc < 0.25 {
             return;
         }
         st.acc = 0.0;
+        // Labels: keep trying every open one - the game loads some text tables
+        // (e.g. the phone vehicle scan) only when that screen is opened.
         for (i, (h, words)) in self.kept.iter().enumerate() {
             if !st.is_set[i] && self.labels.set(*h, *words as *const u8) {
                 st.is_set[i] = true;
                 st.done += 1;
+                if st.done == self.kept.len() {
+                    log(LogLevel::Info, &format!("done, all {} labels set", self.kept.len()));
+                }
             }
         }
         // Unique variant names: read the game's own text and swap the model / make
-        // token in it ("Freddie's Dubsta" -> "Freddie's G-Klasse").
+        // token in it ("Freddies Dubsta" -> "Freddies G-Klasse").
         for i in 0..st.unique.len() {
             if st.unique[i].done || st.unique[i].failed {
                 continue;
@@ -240,7 +245,15 @@ impl NativeMod for RealCarNames {
                 }
             }
             if !st.unique[i].token.is_empty() {
-                new = new.replace(st.unique[i].token, st.unique[i].repl);
+                let tok = st.unique[i].token;
+                if new.contains(tok) {
+                    new = new.replace(tok, st.unique[i].repl);
+                } else if tok.contains(' ') {
+                    let hy = tok.replace(' ', "-");
+                    if new.contains(&hy) {
+                        new = new.replace(&hy, st.unique[i].repl);
+                    }
+                }
             }
             if new == orig {
                 st.unique[i].failed = true;
@@ -262,83 +275,39 @@ impl NativeMod for RealCarNames {
             }
         }
         st.tries += 1;
-        if !st.labels_logged && st.done == self.kept.len() {
-            st.labels_logged = true;
-            log(LogLevel::Info, &format!("done, all {} labels set", self.kept.len()));
-        } else if !st.labels_logged && st.tries == 15 {
-            let mut all: Vec<String> = Vec::new();
-            for (i, (h, _)) in self.kept.iter().enumerate() {
-                if !st.is_set[i] {
-                    all.push(format!("{h:08X}"));
-                }
-            }
+        if st.tries % 4 == 0 {
+            self.labels.keep();
+        }
+        if st.tries % 100 == 0 {
+            let pending = st.unique.iter().filter(|u| !u.done && !u.failed).count();
             log(
                 LogLevel::Info,
                 &format!(
-                    "{}/{} labels set so far; missing ({}): {}",
+                    "labels {}/{}, unique {}/{} rewritten, {} failed, {} pending",
                     st.done,
                     self.kept.len(),
-                    all.len(),
-                    all.join(" ")
-                ),
-            );
-        } else if !st.labels_logged && st.tries % 50 == 0 && st.tries < 300 {
-            log(
-                LogLevel::Info,
-                &format!("{}/{} labels set so far, still trying", st.done, self.kept.len()),
-            );
-        }
-        if !st.unique_logged && st.unique_done + st.unique_failed == st.unique.len() {
-            st.unique_logged = true;
-            let mut not_found: Vec<String> = Vec::new();
-            for u in &st.unique {
-                if u.failed {
-                    not_found.push(format!("{:08X}", u.label));
-                }
-            }
-            log(
-                LogLevel::Info,
-                &format!(
-                    "unique: {}/{} rewritten, {} token not matched: {}",
                     st.unique_done,
                     st.unique.len(),
                     st.unique_failed,
-                    not_found.join(" ")
+                    pending
                 ),
             );
-        }
-        if st.done == self.kept.len() && st.unique_logged {
-            st.finished = true;
-        }
-        if st.tries >= 300 && !st.finished {
-            let mut newly_failed = 0usize;
-            for u in st.unique.iter_mut() {
-                if !u.done && !u.failed {
-                    u.failed = true;
-                    newly_failed += 1;
-                }
+            let mut out = String::from("hash\tstatus\ttoken\treplacement\ttext\n");
+            for u in &st.unique {
+                let status = if u.done {
+                    "done"
+                } else if u.failed {
+                    "failed"
+                } else {
+                    "pending"
+                };
+                let text = self.labels.get(u.label).unwrap_or_default().replace('\n', " ");
+                out.push_str(&format!(
+                    "{:08X}\t{}\t{}\t{}\t{}\n",
+                    u.label, status, u.token, u.repl, text
+                ));
             }
-            st.unique_failed += newly_failed;
-            if !st.unique_logged {
-                st.unique_logged = true;
-                log(
-                    LogLevel::Info,
-                    &format!(
-                        "unique: {}/{} rewritten, {} not loaded or token not matched",
-                        st.unique_done,
-                        st.unique.len(),
-                        st.unique_failed
-                    ),
-                );
-            }
-            st.finished = true;
-            log(
-                LogLevel::Info,
-                &format!(
-                    "{} labels never loaded by the game, stopping retries (set + keep only)",
-                    self.kept.len() - st.done
-                ),
-            );
+            let _ = fs::write(self.dir.join("unique-debug.tsv"), out);
         }
     }
 
