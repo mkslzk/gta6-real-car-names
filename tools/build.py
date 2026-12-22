@@ -189,63 +189,6 @@ for k in list(name_index):
         del name_index[k]
 
 
-# --- Dispatch callout strings (data/dispatch_names.txt) ----------------------
-# The title's police dispatch has its own string pool (not text labels): callouts
-# like "a Pegassi Tempesta", plain names "Ubermacht Cypher", plus places and crimes.
-# We rewrite only entries that start with a known make (after an optional a/an):
-# real make, and the real model without the year.
-make_real = {r["make"].strip().lower(): r["real"].strip() for r in makes if r["make"].strip()}
-model_real: dict[str, str] = {}
-for row in models:
-    m = row["model"].strip().lower()
-    r = row["real"].strip()
-    if not m:
-        continue
-    if r.endswith("!"):
-        r = r[:-1].strip()
-    r = re.sub(r"\s*\([^()]*\)\s*$", "", r).strip()
-    model_real[m] = r
-
-
-def article(rest: str) -> str:
-    return "an" if rest[:1].lower() in "aeiou" else "a"
-
-
-def dispatch_lookup(rest: str) -> str | None:
-    key = rest.lower()
-    for k in (key, key.replace(" ", ""), key.replace(" ", "_")):
-        if k in model_real:
-            return model_real[k]
-    return None
-
-
-dispatch_map: dict[str, str] = {}
-dn = ROOT / "data" / "dispatch_names.txt"
-if dn.exists():
-    for line in dn.read_text().splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        art, body = "", s
-        for a in ("an ", "a "):
-            if s.lower().startswith(a):
-                art, body = a.strip(), s[len(a):]
-                break
-        toks = body.split()
-        if not toks or toks[0].lower() not in make_real:
-            continue
-        rm = make_real[toks[0].lower()]
-        rest = " ".join(toks[1:])
-        if rest:
-            real_model = dispatch_lookup(rest)
-            new_body = rm + " " + (real_model if real_model else rest)
-        else:
-            new_body = rm
-        new = ((article(rm) + " ") if art else "") + new_body
-        if new != s:
-            dispatch_map[s] = new
-
-
 def rust_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -262,15 +205,6 @@ for k in sorted(name_index):
     hs = ", ".join(f"0x{h:08X}" for h in sorted(name_index[k]))
     lines.append(f"    ({rust_str(k)}, &[{hs}]),")
 lines.append("];")
-lines.append("")
-lines.append("/// Dispatch callout strings: GTA text -> real text (no year)")
-lines.append("pub static DISPATCH: &[(&str, &str)] = &[")
-for k in sorted(dispatch_map):
-    lines.append(f"    ({rust_str(k)}, {rust_str(dispatch_map[k])}),")
-lines.append("];")
-
 OUT.write_text("\n".join(lines) + "\n")
-print(f"dispatch: {len(dispatch_map)} of {sum(1 for l in dn.read_text().splitlines() if l.strip()) if dn.exists() else 0} entries rewritten")
-
 print(f"wrote {OUT.relative_to(ROOT)}: {len(all_labels)} labels ({len(make_map)} make, {len(model_map)} model, "
       f"{len(full_map)} combined), {len(name_index)} override names, {len(not_loaded)} skipped as not loaded")

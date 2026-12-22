@@ -12,7 +12,7 @@ Replaces the fictional vehicle **make** and **model** names of GTA VI with their
 | Progen Emerus | **McLaren Senna (2018)** |
 | Pfister Comet S2 | **Porsche 911 Turbo S Cabriolet (992, 2019)** |
 | Vapid Dominator | **Ford Mustang (S550, 2015)** |
-| … | 55 makes, 256 models, **895 text labels** |
+| … | 55 makes, 256 models, **924 text labels** |
 
 It changes the names everywhere the game shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts.
 
@@ -31,7 +31,7 @@ In PengVIn: **Mods → Sources → add** `https://github.com/mkslzk/gta6-real-ca
 
 ### From the release ZIP
 
-1. Download `real-car-names-v0.0.11.zip` from [Releases](../../releases/latest).
+1. Download `real-car-names-v0.0.15.zip` from [Releases](../../releases/latest).
 2. Extract the `real-car-names` folder into `~/.local/share/PengVIn/mods/`.
 3. Switch **Real Car Names** on in the Launcher → Mods page.
 
@@ -39,11 +39,11 @@ No configuration needed. The mod log (`~/.local/share/PengVIn/mods/.pengvin/logs
 
 ```
 image at 0x140000000, text hooks resolved
-895 labels wanted (895 built-in, 0 from overrides.txt)
-done, all 895 labels set
+924 labels wanted (924 built-in, 0 from overrides.txt)
+done, all 924 labels set
 ```
 
-The mod carries 895 labels: 68 of the original 963 are not resolvable in the running game (25 do not exist in the runtime text dump, 43 are copies whose text is already set through other labels) and are listed in `data/nonexistent.txt`; the build skips them.
+The mod carries 924 labels: 68 of the original 963 are not resolvable in the running game (25 do not exist in the runtime text dump, 43 are copies whose text is already set through other labels) and are listed in `data/nonexistent.txt`; the build skips them. Since v0.0.15 the 29 vehicles whose pt-BR model text is empty (Toros, Dubsta, Itali RSX, Tempesta, …) also get their **model** labels through the model part of the English GTA name (Toros → Urus (2018), Dubsta → G-Klasse (2019), Itali RSX → SF90 Stradale (2019)); shared texts like Mustang or Corvette stay out.
 
 ## How it works
 
@@ -57,7 +57,7 @@ Vehicle names in the game are **text labels**: a label hash points to a text ent
 | Kind | Labels set | Example |
 |---|---|---|
 | make | 101 | `9F5DEAEA` Übermacht → BMW (2 of the 3 "Übermacht" labels; the third is not resolvable) |
-| model | 498 | `832D816C` Pfister Comet S2 → Porsche 911 Turbo S Cabriolet (992, 2019) |
+| model | 527 | `832D816C` Pfister Comet S2 → Porsche 911 Turbo S Cabriolet (992, 2019) |
 | combined | 296 | `0D9F285D` Pegassi Tempesta → Lamborghini Huracán (2014), `79E49649` Übermacht Cypher → BMW M2 (F87, 2015) |
 
 Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) (`data/vehicles.tsv`, `data/texts.tsv`, Xbox 1.0.2.1, read from the running game). Vehicle list and English GTA names: `crates/pengvin-mod/src/vehicles.rs` from the PengVIn checkout. Labels are language-independent, so the mod works in every game language.
@@ -99,11 +99,11 @@ cargo test --release -p real-car-names             # unit tests
 
 Real-life matches are community identifications (gtapoint.com, gtabites.com, thegta6map.com, GTA Wiki, gtabase, tracker.gg); Rockstar never names real cars. `confidence` marks how sure a match is (`high` / `medium`).
 
-## Limits (v0.0.11)
+## Limits (v0.0.16)
 
-- **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce**, so helicopters and jets from that make read "Rolls-Royce …" too (the Jubilee and Windsor Drop labels are among the 68 unresolvable ones, so those two cars keep no real model name).
+- **Buckingham** is both a car and an aircraft make in GTA VI; its label maps to **Rolls-Royce**, so helicopters and jets from that make read "Rolls-Royce …" too (the Jubilee and Windsor Drop model labels are covered since v0.0.15 (Cullinan, Dawn)).
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
-- Police callouts and description texts ("a Porsche Comet") are not changed yet.
+- Police callouts and description texts ("a Porsche Comet") are not changed.
 
 ## License and credits
 

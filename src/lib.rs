@@ -9,7 +9,6 @@
 //! Own names: `overrides.txt` next to the `.so` (one `GTA name = Real name`
 //! per line, `#` comments), then restart PengVIn.
 
-mod dispatch;
 mod labels;
 mod pe;
 mod text;
@@ -118,7 +117,6 @@ struct TickState {
     acc: f64,
     tries: u32,
     finished: bool,
-    dispatch_logged: bool,
 }
 
 impl NativeMod for RealCarNames {
@@ -158,10 +156,6 @@ impl NativeMod for RealCarNames {
             .map(|(h, words)| (h, CString::new(words).unwrap().into_raw() as usize))
             .collect();
         let n = kept.len();
-        // Dispatch patch disabled (v0.0.14): it crashed the title 2.5 min after patching
-        // (access violation in vcruntime140.dll, registers showed our "Porsche " string).
-        // See dispatch.rs for the analysis notes; re-enable when the table's lifetime is clear.
-        let _ = dispatch::status();
         Ok(Self {
             labels,
             kept,
@@ -171,7 +165,6 @@ impl NativeMod for RealCarNames {
                 acc: 0.0,
                 tries: 0,
                 finished: false,
-                dispatch_logged: false,
             }),
         })
     }
@@ -239,14 +232,6 @@ impl NativeMod for RealCarNames {
             }
             st.acc = 0.0;
             self.labels.keep();
-            let d = dispatch::status();
-            if d > 0 && !st.dispatch_logged {
-                st.dispatch_logged = true;
-                log(
-                    LogLevel::Info,
-                    &format!("dispatch: {d} callout strings patched"),
-                );
-            }
         }
     }
 
