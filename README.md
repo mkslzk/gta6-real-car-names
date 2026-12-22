@@ -76,7 +76,7 @@ Vehicle names in the title are **text labels**: a label hash points to a text en
 | model | 366 | `832D816C` Pfister Comet S2 → Porsche 911 Turbo S Cabriolet |
 | combined | 321 | `0D9F285D` Pegassi Tempesta → Lamborghini Huracán (2014) |
 
-Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) (`data/vehicles.tsv`, `data/texts.tsv`, read from the running title). Vehicle list and English in-game names: `crates/pengvin-mod/src/vehicles.rs` from the PengVIn checkout. Labels are language-independent, so the same hashes carry every language.
+Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) (its vehicles and texts tables, read from the running title). Vehicle list and English in-game names: PengVIn's own vehicle list. Labels are language-independent, so the same hashes carry every language.
 
 ## Custom names (overrides.txt)
 
@@ -103,7 +103,7 @@ Add your own lines (one `in-game name = real name` per line, `#` comments), save
 
 ## Data and rebuilding
 
-The label table (`src/labels.rs`) is generated; edit the CSVs, not that file. The CSV lists (`makes.csv`, `models.csv`, `labels_extra.csv`), the text dump and the generator scripts (`tools/build.py`, `tools/export_labels.py`) live in the development repository:
+The label table (`src/labels.rs`) is generated. The CSV lists (makes, models, extra labels), the text dump and the generator scripts live in the development repository (not in this package):
 `https://github.com/mkslzk/gta6-real-car-names`
 
 Real-life matches are community identifications (gtapoint.com, gtabites.com, thegta6map.com, gtabase, tracker.gg, community wikis); the publisher never names real cars. `confidence` marks how sure a match is (`high` / `medium`).
