@@ -1,4 +1,4 @@
-//! Finds the mapped GTA VI image in this process and the text-label functions
+//! Finds the mapped title image in this process and the text-label functions
 //! in it (same hook steps as VISE's 1.0.2.1 profile).
 
 use std::fs;
@@ -27,25 +27,60 @@ pub fn parse_pattern(text: &str) -> Vec<PatByte> {
         .collect()
 }
 
-/// Finds the mapped image: checks the default PE base and then every readable
-/// mapping that starts with MZ.
-pub fn find_image() -> Option<Image> {
-    if let Some(img) = check_base(IMAGE_BASE_DEFAULT) {
-        return Some(img);
-    }
-    let maps = fs::read_to_string("/proc/self/maps").ok()?;
+/// One readable mapping from /proc/self/maps that can hold a PE header.
+struct Mapping {
+    start: u64,
+    end: u64,
+}
+
+/// Readable mappings of this process, without device mappings (/dev/...).
+fn readable_mappings() -> Vec<Mapping> {
+    let Ok(maps) = fs::read_to_string("/proc/self/maps") else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
     for line in maps.lines() {
-        let Some((range, rest)) = line.split_once(' ') else { continue };
-        let perms = rest.split_whitespace().next().unwrap_or("");
-        if !perms.starts_with('r') {
+        let mut cols = line.split_whitespace();
+        let (Some(range), Some(perms), Some(_offset), Some(_dev), Some(_inode)) =
+            (cols.next(), cols.next(), cols.next(), cols.next(), cols.next())
+        else {
+            continue;
+        };
+        let path = cols.next().unwrap_or("");
+        if !perms.starts_with('r') || path.starts_with("/dev/") {
             continue;
         }
-        let Some((start, _end)) = range.split_once('-') else { continue };
-        let Ok(addr) = u64::from_str_radix(start, 16) else { continue };
-        if addr % 0x1000 != 0 {
+        let Some((start, end)) = range.split_once('-') else { continue };
+        let (Ok(start), Ok(end)) =
+            (u64::from_str_radix(start, 16), u64::from_str_radix(end, 16))
+        else {
+            continue;
+        };
+        if start % 0x1000 != 0 || end.saturating_sub(start) < 0x400 {
             continue;
         }
-        if let Some(img) = check_base(addr) {
+        out.push(Mapping { start, end });
+    }
+    out
+}
+
+/// Finds the mapped image: looks at /proc/self/maps first (device mappings are
+/// skipped) and only probes mappings that are actually there.
+pub fn find_image() -> Option<Image> {
+    let maps = readable_mappings();
+    let default_mapped = maps
+        .iter()
+        .any(|m| m.start <= IMAGE_BASE_DEFAULT && IMAGE_BASE_DEFAULT + 0x400 <= m.end);
+    if default_mapped {
+        if let Some(img) = check_base(IMAGE_BASE_DEFAULT) {
+            return Some(img);
+        }
+    }
+    for m in maps {
+        if m.start == IMAGE_BASE_DEFAULT {
+            continue;
+        }
+        if let Some(img) = check_base(m.start) {
             return Some(img);
         }
     }
@@ -132,6 +167,15 @@ impl Image {
         Some(target as u32)
     }
 
+    /// The rel32 target of an `E8` call whose displacement starts at RVA `at`.
+    pub fn call32_target(&self, at: u32) -> Option<u32> {
+        let data = self.bytes();
+        if at == 0 || data.get((at - 1) as usize).copied() != Some(0xE8) {
+            return None;
+        }
+        self.rel32_target(at)
+    }
+
     pub fn matches_at(&self, rva: u32, pat: &[PatByte]) -> bool {
         let data = self.bytes();
         let rva = rva as usize;
@@ -168,24 +212,33 @@ fn single(img: &Image, pat: &str, name: &str) -> Result<u32, String> {
 
 pub fn resolve_text_hooks(img: &Image) -> Result<TextHooks, String> {
     let exists = single(img, P_EXISTS, "exists")?;
-    let from_rel = |base: u32, rel: u32, expect: &str, name: &str| -> Result<u32, String> {
+    // `lea reg, [rip+disp]`: the displacement sits at `rel`, no call opcode.
+    let from_lea = |base: u32, rel: u32, name: &str| -> Result<u32, String> {
+        img.rel32_target(base + rel)
+            .ok_or_else(|| format!("{name}: rel32 target outside the image"))
+    };
+    // `E8 rel32`: the opcode must sit at `rel - 1`, the displacement at `rel`.
+    let from_call = |base: u32, rel: u32, expect: &str, name: &str| -> Result<u32, String> {
+        let at = base
+            .checked_add(rel)
+            .ok_or_else(|| format!("{name}: rel32 offset overflows"))?;
         let target = img
-            .rel32_target(base + rel)
-            .ok_or_else(|| format!("{name}: rel32 target outside the image"))?;
+            .call32_target(at)
+            .ok_or_else(|| format!("{name}: E8 call or rel32 target not at +{rel:#x}"))?;
         if !expect.is_empty() && !img.matches_at(target, &parse_pattern(expect)) {
             return Err(format!("{name}: expected bytes differ"));
         }
         Ok(target)
     };
     // words_of is detoured by PengVIn itself (CText::Get patches its first 7 bytes;
-    // the call to find_entry at +0x0C stays intact), and find_entry is detoured by
+    // the E8 call to find_entry at +0x0C stays intact), and find_entry is detoured by
     // VISE when it runs. Both are still the right addresses (the detours pass
     // through to the original), so no expect check on them - same as VISE does.
-    let text_lock = from_rel(exists, 0x0A, "", "text_lock")?;
-    let lock = from_rel(exists, 0x14, P_LOCK_EXPECT, "lock")?;
-    let words_of = from_rel(exists, 0x30, "", "words_of")?;
-    let unlock = from_rel(exists, 0x3E, P_UNLOCK_EXPECT, "unlock")?;
-    let find_entry = from_rel(words_of, 0x0D, "", "find_entry")?;
+    let text_lock = from_lea(exists, 0x0A, "text_lock")?;
+    let lock = from_call(exists, 0x14, P_LOCK_EXPECT, "lock")?;
+    let words_of = from_call(exists, 0x30, "", "words_of")?;
+    let unlock = from_call(exists, 0x3E, P_UNLOCK_EXPECT, "unlock")?;
+    let find_entry = from_call(words_of, 0x0D, "", "find_entry")?;
     let get_words = single(img, P_GET_WORDS, "get_words")?;
     Ok(TextHooks { text_lock, lock, unlock, find_entry, get_words })
 }

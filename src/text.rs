@@ -24,7 +24,6 @@ pub struct TextLabels {
     find_entry: FindEntryFn,
     lock_obj: *mut c_void,
     get_words: *const c_void,
-    base: u64,
     state: Mutex<Vec<Slot>>,
 }
 
@@ -37,7 +36,6 @@ struct Slot {
     label: u32,
     ours: *const u8,
     original: *const u8,
-    active: bool,
 }
 
 impl TextLabels {
@@ -52,12 +50,11 @@ impl TextLabels {
             },
             lock_obj: (img.base + hooks.text_lock as u64) as *mut c_void,
             get_words: at(hooks.get_words),
-            base: img.base,
             state: Mutex::new(Vec::new()),
         }
     }
 
-    /// The label's entry, looked up now under the game's lock. None when the
+    /// The label's entry, looked up now under the game's lock. `default` when the
     /// label is not loaded or not a plain text entry.
     fn with_entry<T>(&self, label: u32, f: impl FnOnce(*mut TextEntry) -> T, default: T) -> T {
         let mut sel: u64 = ANY_TABLE;
@@ -81,48 +78,45 @@ impl TextLabels {
     }
 
     /// Points `label` at `words` (a NUL-terminated string kept alive by the
-    /// caller). Returns true when the label was found and set.
+    /// caller). Returns true when the label was found and set. Calling it again
+    /// for the same label swaps our words in place (language / format change).
     pub fn set(&self, label: u32, words: *const u8) -> bool {
         let mut state = self.state.lock().unwrap();
-        let existing = state.iter().position(|s| s.label == label && s.active);
-        let ok = self.with_entry(
+        let existing = state.iter().position(|s| s.label == label);
+        self.with_entry(
             label,
             |entry| {
                 unsafe {
                     let current = (*entry).words;
-                    let original = match existing.and_then(|i| {
-                        let s = &state[i];
-                        (s.ours == current).then_some(s.original)
-                    }) {
-                        Some(orig) => orig,
-                        None => current,
+                    let original = match existing {
+                        Some(i) if state[i].ours == current => state[i].original,
+                        _ => current,
                     };
                     (*entry).words = words;
-                    if let Some(i) = existing {
-                        state[i].original = original;
-                        state[i].ours = words;
-                    } else {
-                        state.push(Slot { label, ours: words, original, active: true });
+                    match existing {
+                        Some(i) => {
+                            state[i].original = original;
+                            state[i].ours = words;
+                        }
+                        None => state.push(Slot { label, ours: words, original }),
                     }
                 }
                 true
             },
             false,
-        );
-        ok
+        )
     }
 
-    /// Re-applies every active override whose words the game replaced (table
-    /// reload) and drops labels that are gone.
+    /// Re-applies every override whose words the game replaced (table reload)
+    /// and keeps trying labels that are not loaded right now.
     pub fn keep(&self) {
         let labels: Vec<(u32, *const u8)> = {
             let state = self.state.lock().unwrap();
-            state.iter().filter(|s| s.active).map(|s| (s.label, s.ours)).collect()
+            state.iter().map(|s| (s.label, s.ours)).collect()
         };
         for (label, ours) in labels {
             let mut state = self.state.lock().unwrap();
-            let Some(i) = state.iter().position(|s| s.label == label && s.active) else { continue };
-            let mut gone = false;
+            let Some(i) = state.iter().position(|s| s.label == label) else { continue };
             self.with_entry(
                 label,
                 |entry| unsafe {
@@ -131,17 +125,104 @@ impl TextLabels {
                         (*entry).words = ours;
                     }
                 },
-                {
-                    gone = true;
-                },
+                (),
             );
-            if gone {
-                state[i].active = false;
-            }
         }
     }
 
-    pub fn base(&self) -> u64 {
-        self.base
+    /// Puts the game's own words back and forgets every override (unload).
+    pub fn restore_all(&self) {
+        let slots: Vec<(u32, *const u8, *const u8)> = {
+            let state = self.state.lock().unwrap();
+            state.iter().map(|s| (s.label, s.ours, s.original)).collect()
+        };
+        for (label, ours, original) in slots {
+            self.with_entry(
+                label,
+                |entry| unsafe {
+                    if (*entry).words == ours {
+                        (*entry).words = original;
+                    }
+                },
+                (),
+            );
+        }
+        self.state.lock().unwrap().clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering};
+
+    static ENTRY_ADDR: AtomicUsize = AtomicUsize::new(0);
+    static LABEL: AtomicU32 = AtomicU32::new(0);
+
+    unsafe extern "win64" fn fake_lock(_: *mut c_void) {}
+    unsafe extern "win64" fn fake_unlock(_: *mut c_void) {}
+    unsafe extern "win64" fn fake_get_words() {}
+
+    unsafe extern "win64" fn fake_find_entry(
+        _sel: *mut u64,
+        label: u32,
+        _exists: bool,
+        _res: *mut c_void,
+    ) -> *mut TextEntry {
+        if label != LABEL.load(Ordering::SeqCst) {
+            return std::ptr::null_mut();
+        }
+        ENTRY_ADDR.load(Ordering::SeqCst) as *mut TextEntry
+    }
+
+    #[test]
+    fn keep_stays_active_and_set_swaps_words() {
+        static GAME: &[u8] = b"game\0";
+        static FIRST: &[u8] = b"first\0";
+        static SECOND: &[u8] = b"second\0";
+
+        let vtable: Box<[*const c_void; 2]> =
+            Box::new([std::ptr::null(), fake_get_words as *const c_void]);
+        let vtable_ptr: *const *const c_void = Box::leak(vtable).as_ptr();
+        let entry = Box::leak(Box::new(TextEntry { vtable: vtable_ptr, words: GAME.as_ptr() }));
+        let label = 0x1234_5678;
+        LABEL.store(label, Ordering::SeqCst);
+        ENTRY_ADDR.store(entry as *mut TextEntry as usize, Ordering::SeqCst);
+
+        let labels = TextLabels {
+            lock: fake_lock,
+            unlock: fake_unlock,
+            find_entry: fake_find_entry,
+            lock_obj: std::ptr::null_mut(),
+            get_words: fake_get_words as *const c_void,
+            state: Mutex::new(Vec::new()),
+        };
+
+        assert!(labels.set(label, FIRST.as_ptr()));
+        assert_eq!((*entry).words, FIRST.as_ptr());
+
+        // keep() must not disable the slot and must re-apply after a table reload.
+        labels.keep();
+        (*entry).words = GAME.as_ptr();
+        labels.keep();
+        assert_eq!((*entry).words, FIRST.as_ptr());
+        labels.keep();
+        (*entry).words = GAME.as_ptr();
+        labels.keep();
+        assert_eq!((*entry).words, FIRST.as_ptr());
+
+        // A language or format change points the same label at new words.
+        assert!(labels.set(label, SECOND.as_ptr()));
+        assert_eq!((*entry).words, SECOND.as_ptr());
+        (*entry).words = GAME.as_ptr();
+        labels.keep();
+        assert_eq!((*entry).words, SECOND.as_ptr());
+
+        // restore_all() puts the game's own words back.
+        labels.restore_all();
+        assert_eq!((*entry).words, GAME.as_ptr());
+
+        ENTRY_ADDR.store(0, Ordering::SeqCst);
+        LABEL.store(0, Ordering::SeqCst);
     }
 }
