@@ -12,9 +12,9 @@ Replaces the fictional vehicle **make** and **model** names of the title with th
 | Progen Emerus | **McLaren Senna (2018)** |
 | Pfister Comet S2 | **Porsche 911 Turbo S Cabriolet (992, 2019)** |
 | Vapid Dominator | **Ford Mustang (S550, 2015)** |
-| … | 55 makes, 256 models, **743 text labels**, 267 police callout phrases |
+| … | 55 makes, 256 models, **743 text labels** |
 
-It changes the names everywhere the title shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts — and the police dispatch callout phrases ("a Pegassi Tempesta" → "a Lamborghini Huracán").
+It changes the names everywhere the title shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts.
 
 ## Three languages, three formats
 
@@ -33,22 +33,6 @@ Settings live in the **Mod Menu** (PengVIn → Mods → Real Car Names):
 
 Language matters only for a few parts of a name: `Mercedes-Benz G-Klasse` / `G-Class` / `Classe G` and generation markers `6. Gen` / `6th Gen` / `6ª geração`. The label hashes are the same in every language.
 
-## Police radio names
-
-The title keeps its police dispatch in its own pool of phrases (not text labels): vehicle names such as `a Pegassi Tempesta` or `Ubermacht Cypher`, plus places, crimes and phrases like `using side streets.`. The mod rewrites the vehicle phrases to their real names:
-
-| In-game phrase | Real phrase |
-|---|---|
-| `a Pegassi Tempesta` | `a Lamborghini Huracán` |
-| `Ubermacht Cypher` | `BMW M2` |
-| `an Albany Devanity` | `a Cadillac Eldorado` |
-| `a Willard` | `a Buick` |
-
-- 267 phrases are covered: 226 with make and model, 41 with the make only. 121 phrases are places, crimes or other words and stay untouched.
-- Callouts always use the short **Make + Model** form (no year, no type) and the **Name language** setting; the article `a`/`an` is recomputed for the real make (`an Obey Drafter` → `an Audi Drafter`).
-- A vehicle whose model is not in the built-in table (the title has more traffic vehicles than listed models) keeps its in-game model name and gets the real make: `a Benefactor Schafter` → `a Mercedes-Benz Schafter`.
-- The recorded dispatcher voice comes from the title's audio banks and keeps the in-game name; what the mod changes is the dispatch text the title builds from this phrase pool.
-
 ## Requirements
 
 - PengVIn (native Linux, 0.3.0 or newer — ABI v1 native mods)
@@ -62,7 +46,7 @@ In PengVIn: **Mods → Sources → add** `https://github.com/mkslzk/gta6-real-ca
 
 ### From the release ZIP
 
-1. Download `real-car-names-v0.2.0.zip` from [Releases](../../releases/latest).
+1. Download `real-car-names-v0.1.0.zip` from [Releases](../../releases/latest).
 2. Extract the `real-car-names` folder into `~/.local/share/PengVIn/mods/`.
 3. Switch **Real Car Names** on in the Launcher → Mods page.
 
@@ -71,9 +55,7 @@ No configuration needed. The mod log (`~/.local/share/PengVIn/mods/.pengvin/logs
 ```
 image at 0x140000000, text hooks resolved
 743 labels wanted (743 built-in, 0 from overrides.txt)
-dispatch: 267 callout phrases found
 done, all 743 labels set (language en, format Make + Model (type, year))
-dispatch: 267 callout phrases patched (language en)
 ```
 
 The table carries 743 labels: 56 make, 366 model and 321 combined "Make Model" labels. Single-word text matches are accepted only for hashes the vehicle table itself names (`label` / `make_label`), so generic interface words keep their text. 68 labels the running title never resolves are skipped.
@@ -94,8 +76,6 @@ Vehicle names in the title are **text labels**: a label hash points to a text en
 | model | 366 | `832D816C` Pfister Comet S2 → Porsche 911 Turbo S Cabriolet |
 | combined | 321 | `0D9F285D` Pegassi Tempesta → Lamborghini Huracán (2014) |
 
-Police dispatch phrases live in a **separate pool of raw strings** in the title's heap (`memfd:title ...`, not text labels): 24-byte records whose first 16 bytes are one of the title's small string objects — either inline text with `0x80 | len` in byte 15 (up to 15 characters) or a pointer with `len`/`capacity` at bytes 8..12. A worker thread (plain memory, no game calls) finds the pool through the `a Pegassi Tempesta` phrase and its string pointer, patches the vehicle phrases, and re-applies them once a second so a rebuilt pool gets the names again. Getting byte 15 wrong made the title read a short replacement as a long string and crash in `memcpy`; the layout is covered by tests.
-
 Label hashes: [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes) (its vehicles and texts tables, read from the running title). Vehicle list and English in-game names: PengVIn's own vehicle list. Labels are language-independent, so the same hashes carry every language.
 
 ## Custom names (overrides.txt)
@@ -115,12 +95,11 @@ Add your own lines (one `in-game name = real name` per line, `#` comments), save
 - Overrides beat the built-in table; unknown left sides are logged (`overrides.txt: N unknown names ignored`).
 - Stored in the mod's data directory, so mod updates do not overwrite them.
 
-## Limits (v0.2.0)
+## Limits (v0.1.0)
 
 - **Buckingham** is both a car and an aircraft make in the title; its label maps to **Rolls-Royce**, so helicopters and jets from that make read "Rolls-Royce …" too (the Jubilee and Windsor Drop model labels are covered: Cullinan, Dawn).
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
-- Police dispatch: the recorded radio voice still speaks the in-game names; the dispatch phrases the title shows are rewritten. Vehicles missing from the built-in model table keep their in-game model name in callouts (make only).
-- `overrides.txt` applies to the text labels; dispatch phrases follow the built-in table.
+- Police callouts and description texts ("a Porsche Comet") are not changed.
 
 ## Data and rebuilding
 

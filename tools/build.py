@@ -5,7 +5,6 @@ Every edited label carries three name formats (make + model, make + model
 (year), make + model (type, year)) in three languages (de, en, pt-BR)."""
 import csv
 import re
-import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -302,135 +301,6 @@ def words_for(kind: str, item: str) -> list[list[str]]:
     return [add_make(mk, model_variants(parts, lang), lang) for lang in LANGS]
 
 
-# --- Police dispatch callout phrases (data/dispatch_names.txt) -------------
-# The title keeps its own pool of callout phrases (vehicle names such as
-# "a Pegassi Tempesta" and "Ubermacht Cypher", plus places, crimes and
-# phrases). We rewrite the vehicle ones: the make always becomes real, the
-# model when the CSV tables know it. The replacement stays the short
-# "Make + Model" form (no year, no type) so it reads naturally in a sentence.
-
-def fold(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s.strip().lower())
-    s = "".join(c for c in s if not unicodedata.combining(c)).replace("ß", "ss")
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def compact(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", fold(s))
-
-
-def strip_year(s: str) -> str:
-    s = re.sub(r"^'\d\d\s+", "", s.strip())
-    return re.sub(r"\s*\((19|20)\d\d\)\s*$", "", s).strip()
-
-
-dispatch_index: dict[str, list[tuple[int, str]]] = {}
-
-
-def add_dispatch_cand(text: str, prio: int, model: str) -> None:
-    k = compact(text)
-    if k:
-        dispatch_index.setdefault(k, []).append((prio, model))
-
-
-for r in veh:
-    model = (r["model"] or "").strip()
-    if model not in model_row:
-        continue
-    mk = (r["make"] or "").strip()
-    gta = (r["gta_name"] or "").strip()
-    pt = (r["pt_text"] or "").strip()
-    has_year = bool(re.match(r"^'\d\d\s", gta))
-    gta_short = strip_year(gta)
-    pt_short = strip_year(pt)
-    part = gta_short
-    if mk and fold(part).startswith(fold(mk)):
-        part = part[len(mk):].strip()
-    add_dispatch_cand(gta_short, 2 if has_year else 0, model)
-    if pt_short:
-        add_dispatch_cand(f"{mk} {pt_short}", 1, model)
-        add_dispatch_cand(pt_short, 2, model)
-    if part:
-        add_dispatch_cand(f"{mk} {part}", 2, model)
-        add_dispatch_cand(part, 3, model)
-
-
-def best_dispatch_model(body: str) -> str | None:
-    hits = dispatch_index.get(compact(body))
-    if not hits:
-        return None
-    minp = min(p for p, _ in hits)
-    for p, m in hits:
-        if p == minp:
-            return m
-    return None
-
-
-all_makes = {r["make"].strip() for r in makes if r["make"].strip()}
-all_makes |= {r["make"].strip() for r in veh if r["make"].strip()}
-make_by_fold = {fold(m): m for m in all_makes}
-
-
-def split_make(body: str) -> tuple[str, str]:
-    words = body.split()
-    for n in range(min(3, len(words)), 0, -1):
-        cand = " ".join(words[:n])
-        hit = make_by_fold.get(fold(cand))
-        if hit:
-            return hit, " ".join(words[n:])
-    return "", body
-
-
-def article_for(name: str) -> str:
-    return "an" if name[:1].lower() in "aeiou" else "a"
-
-
-dispatch_map: dict[str, list[str]] = {}
-dispatch_kinds = {"model": 0, "make": 0, "skip": 0}
-dispatch_skipped: list[str] = []
-dn_path = ROOT / "data" / "dispatch_names.txt"
-if dn_path.exists():
-    for line in dn_path.read_text().splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        m = re.match(r"^(an|a) ", s, re.I)
-        art = m.group(1).lower() if m else ""
-        body = s[m.end():] if m else s
-        model_id = best_dispatch_model(body)
-        targets: list[str] = []
-        kind = "model"
-        if model_id:
-            mk_real, parts = model_display(model_id)
-            for lang in LANGS:
-                t = add_make(mk_real, model_variants(parts, lang), lang)[0]
-                if art:
-                    t = f"{article_for(t)} {t}"
-                targets.append(t)
-        else:
-            kind = "make"
-            mk, rest = split_make(body)
-            if mk and mk in make_real:
-                if rest and fold(rest).startswith(fold(mk) + " "):
-                    rest = rest[len(mk):].strip()
-                for lang in LANGS:
-                    mk_t = localize(make_real[mk], lang)
-                    t = f"{mk_t} {rest}".strip() if rest else mk_t
-                    if art:
-                        t = f"{article_for(t)} {t}"
-                    targets.append(t)
-            else:
-                dispatch_kinds["skip"] += 1
-                dispatch_skipped.append(s)
-                continue
-        if targets == [s, s, s]:
-            dispatch_kinds["skip"] += 1
-            dispatch_skipped.append(s)
-            continue
-        dispatch_map[s] = targets
-        dispatch_kinds[kind] += 1
-
-
 def rust_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -459,22 +329,11 @@ for k in sorted(name_index):
     hs = ", ".join(f"0x{h:08X}" for h in sorted(name_index[k]))
     lines.append(f"    ({rust_str(k)}, &[{hs}]),")
 lines.append("];")
-lines.append("")
-lines.append("/// Police dispatch phrases: the title's phrase -> real-name replacement")
-lines.append("/// for [language: de, en, pt-BR] (short make + model, no year/type).")
-lines.append("pub static DISPATCH: &[(&str, [&str; 3])] = &[")
-for k in sorted(dispatch_map, key=lambda x: x.encode("utf-8")):
-    langs = ", ".join(rust_str(x) for x in dispatch_map[k])
-    lines.append(f"    ({rust_str(k)}, [{langs}]),")
-lines.append("];")
 OUT.write_text("\n".join(lines) + "\n")
 
 kinds = {"make": 0, "model": 0, "combined": 0}
 for kind, _item in entries.values():
     kinds[kind] += 1
-print(f"dispatch: {len(dispatch_map)} phrases rewritten "
-      f"({dispatch_kinds['model']} make+model, {dispatch_kinds['make']} make only), "
-      f"{dispatch_kinds['skip']} skipped")
 print(f"wrote {OUT.relative_to(ROOT)}: {len(entries)} labels "
       f"({kinds['make']} make, {kinds['model']} model, {kinds['combined']} combined), "
       f"{len(name_index)} override names, {len(not_loaded)} skipped as not loaded")
