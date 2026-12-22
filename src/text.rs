@@ -2,7 +2,7 @@
 //! game's own `find_entry` under its text lock and point the entry's words at
 //! our copy. No VISE needed, no slot limit.
 
-use std::ffi::c_void;
+use std::ffi::{c_char, c_void, CStr};
 use std::sync::Mutex;
 
 use crate::pe::{Image, TextHooks};
@@ -78,6 +78,22 @@ impl TextLabels {
             (self.unlock)(self.lock_obj);
             out
         }
+    }
+
+    /// The label's current text, read under the game's lock. None when the
+    /// label is not loaded or not a plain text entry.
+    pub fn get(&self, label: u32) -> Option<String> {
+        self.with_entry(
+            label,
+            |entry| unsafe {
+                let p = (*entry).words;
+                if p.is_null() {
+                    return None;
+                }
+                Some(CStr::from_ptr(p as *const c_char).to_string_lossy().into_owned())
+            },
+            None,
+        )
     }
 
     /// Points `label` at `words` (a NUL-terminated string kept alive by the

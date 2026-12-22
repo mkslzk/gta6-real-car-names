@@ -31,7 +31,7 @@ In PengVIn: **Mods → Sources → add** `https://github.com/mkslzk/gta6-real-ca
 
 ### From the release ZIP
 
-1. Download `real-car-names-v0.0.15.zip` from [Releases](../../releases/latest).
+1. Download `real-car-names-v0.0.16.zip` from [Releases](../../releases/latest).
 2. Extract the `real-car-names` folder into `~/.local/share/PengVIn/mods/`.
 3. Switch **Real Car Names** on in the Launcher → Mods page.
 

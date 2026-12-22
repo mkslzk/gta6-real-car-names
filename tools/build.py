@@ -16,6 +16,7 @@ for r in veh:
 
 makes = list(csv.DictReader((ROOT / "data" / "makes.csv").open()))
 models = list(csv.DictReader((ROOT / "data" / "models.csv").open()))
+uniques = list(csv.DictReader((ROOT / "data" / "uniques.csv").open()))
 
 YEAR = re.compile(r"\((19\d\d|20\d\d)\)")
 
@@ -205,6 +206,22 @@ for k in sorted(name_index):
     hs = ", ".join(f"0x{h:08X}" for h in sorted(name_index[k]))
     lines.append(f"    ({rust_str(k)}, &[{hs}]),")
 lines.append("];")
+lines.append("")
+lines.append("/// unique vehicle variant names: (hash, model token in the game text, real model name)")
+lines.append("pub static UNIQUE: &[(u32, &str, &str)] = &[")
+for r in uniques:
+    if r["token"].strip():
+        lines.append(f"    (0x{int(r['hash'], 16):08X}, {rust_str(r['token'].strip())}, {rust_str(r['replacement'].strip())}),")
+lines.append("];")
+lines.append("")
+lines.append("/// fictional make -> real make, applied to the unique variant names")
+lines.append("pub static MAKE_REPL: &[(&str, &str)] = &[")
+for row in makes:
+    make, real = row["make"].strip(), row["real"].strip()
+    if make and real and make != real:
+        lines.append(f"    ({rust_str(make)}, {rust_str(real)}),")
+lines.append("];")
 OUT.write_text("\n".join(lines) + "\n")
 print(f"wrote {OUT.relative_to(ROOT)}: {len(all_labels)} labels ({len(make_map)} make, {len(model_map)} model, "
-      f"{len(full_map)} combined), {len(name_index)} override names, {len(not_loaded)} skipped as not loaded")
+      f"{len(full_map)} combined), {len(name_index)} override names, {len(not_loaded)} skipped as not loaded, "
+      f"{sum(1 for r in uniques if r['token'].strip())} unique tokens")
