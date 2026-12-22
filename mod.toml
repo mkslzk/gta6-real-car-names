@@ -1,6 +1,6 @@
 name = "Real Car Names"
-version = "0.1.0"
+version = "0.2.0"
 author = "mkslzk"
-description = "Replaces the title's vehicle make and model names with their real-world names (Pegassi Tempesta -> Lamborghini Huracán). Three languages, three name formats, settings in the Mod Menu. No VISE needed."
+description = "Replaces the title's vehicle make and model names with their real-world names (Pegassi Tempesta -> Lamborghini Huracán). Three languages, three name formats, police dispatch names, settings in the Mod Menu. No VISE needed."
 library = "libreal_car_names.so"
 enabled = false

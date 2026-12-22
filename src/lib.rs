@@ -10,7 +10,12 @@
 //! English, Brazilian Portuguese) and name format (make + model, with year,
 //! with type and year). Own names: `overrides.txt` in the mod's data directory
 //! (one `in-game name = real name` per line, `#` comments).
+//!
+//! The police dispatch callout phrases ("a Pegassi Tempesta") are a separate
+//! pool of raw strings in the title's heap; `dispatch` rewrites the vehicle
+//! ones to the short real name in the selected language (no year/type).
 
+mod dispatch;
 mod labels;
 mod pe;
 mod text;
@@ -296,6 +301,8 @@ impl NativeMod for RealCarNames {
             ),
         );
 
+        dispatch::start();
+
         let natives = host.natives();
         let lang_native = natives
             .resolve("LOCALIZATION::GET_CURRENT_LANGUAGE")
@@ -364,6 +371,7 @@ impl NativeMod for RealCarNames {
     fn tick(&self, _frame: u32, dt: f64, _player_ready: bool) {
         let mut st = self.state.lock().unwrap();
         let want = self.desired(&mut st, dt);
+        dispatch::set_language(want.0);
         if !st.finished {
             st.acc += dt;
             if st.acc < 0.25 {
@@ -458,6 +466,7 @@ impl NativeMod for RealCarNames {
     }
 
     fn shutdown(&self) {
+        dispatch::restore();
         if self.host.natives().on_script_thread() {
             self.labels.restore_all();
             log(LogLevel::Info, "overrides removed on unload");
