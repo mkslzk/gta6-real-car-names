@@ -1,9 +1,8 @@
-//! Finds the mapped title image in this process and the text-label functions
-//! in it (same hook steps as VISE's 1.0.2.1 profile).
+//! Finds the loaded title image (reported by the PengVIn host) and the
+//! text-label functions in it (same hook steps as VISE's 1.0.2.1 profile).
 
-use std::fs;
+use pengvin_mod::Host;
 
-pub const IMAGE_BASE_DEFAULT: u64 = 0x1_4000_0000;
 pub const IMAGE_SIZE: u64 = 184_995_840;
 pub const COFF_TIMESTAMP: u32 = 0x6AF7_83D4;
 
@@ -27,84 +26,18 @@ pub fn parse_pattern(text: &str) -> Vec<PatByte> {
         .collect()
 }
 
-/// One readable mapping from /proc/self/maps that can hold a PE header.
-struct Mapping {
-    start: u64,
-    end: u64,
-}
-
-/// Readable mappings of this process, without device mappings (/dev/...).
-fn readable_mappings() -> Vec<Mapping> {
-    let Ok(maps) = fs::read_to_string("/proc/self/maps") else {
-        return Vec::new();
-    };
-    let mut out = Vec::new();
-    for line in maps.lines() {
-        let mut cols = line.split_whitespace();
-        let (Some(range), Some(perms), Some(_offset), Some(_dev), Some(_inode)) =
-            (cols.next(), cols.next(), cols.next(), cols.next(), cols.next())
-        else {
-            continue;
-        };
-        let path = cols.next().unwrap_or("");
-        if !perms.starts_with('r') || path.starts_with("/dev/") {
-            continue;
-        }
-        let Some((start, end)) = range.split_once('-') else { continue };
-        let (Ok(start), Ok(end)) =
-            (u64::from_str_radix(start, 16), u64::from_str_radix(end, 16))
-        else {
-            continue;
-        };
-        if start % 0x1000 != 0 || end.saturating_sub(start) < 0x400 {
-            continue;
-        }
-        out.push(Mapping { start, end });
-    }
-    out
-}
-
-/// Finds the mapped image: looks at /proc/self/maps first (device mappings are
-/// skipped) and only probes mappings that are actually there.
-pub fn find_image() -> Option<Image> {
-    let maps = readable_mappings();
-    let default_mapped = maps
-        .iter()
-        .any(|m| m.start <= IMAGE_BASE_DEFAULT && IMAGE_BASE_DEFAULT + 0x400 <= m.end);
-    if default_mapped {
-        if let Some(img) = check_base(IMAGE_BASE_DEFAULT) {
-            return Some(img);
-        }
-    }
-    for m in maps {
-        if m.start == IMAGE_BASE_DEFAULT {
-            continue;
-        }
-        if let Some(img) = check_base(m.start) {
-            return Some(img);
-        }
-    }
-    None
-}
-
-fn check_base(addr: u64) -> Option<Image> {
-    // SAFETY: the address is checked for an MZ/PE header before it is used as an image.
-    let header = unsafe { std::slice::from_raw_parts(addr as *const u8, 0x400) };
-    if header[0] != b'M' || header[1] != b'Z' {
+/// The loaded title image: base, size and PE timestamp come from the host,
+/// which owns the mapping. No /proc/self/maps scan or pointer probing.
+pub fn find_image(host: &Host) -> Option<Image> {
+    let base = host.title_base() as u64;
+    let size = host.title_image_size() as u64;
+    if base == 0 || size == 0 {
         return None;
     }
-    let e_lfanew = u32::from_le_bytes(header[0x3C..0x40].try_into().ok()?) as usize;
-    if e_lfanew + 0x40 > header.len() || &header[e_lfanew..e_lfanew + 4] != b"PE\0\0" {
+    if host.title_timestamp() != COFF_TIMESTAMP || size != IMAGE_SIZE {
         return None;
     }
-    let machine = u16::from_le_bytes(header[e_lfanew + 4..e_lfanew + 6].try_into().ok()?);
-    let timestamp = u32::from_le_bytes(header[e_lfanew + 8..e_lfanew + 12].try_into().ok()?);
-    let opt = e_lfanew + 24;
-    let size_of_image = u32::from_le_bytes(header[opt + 56..opt + 60].try_into().ok()?) as u64;
-    if machine != 0x8664 || timestamp != COFF_TIMESTAMP || size_of_image != IMAGE_SIZE {
-        return None;
-    }
-    Some(Image { base: addr, size: size_of_image })
+    Some(Image { base, size })
 }
 
 impl Image {
@@ -135,11 +68,9 @@ impl Image {
             }
             let mut ok = true;
             for (k, pb) in pat.iter().enumerate() {
-                if let Some(v) = pb {
-                    if data[i + k] != *v {
-                        ok = false;
-                        break;
-                    }
+                if pb.is_some_and(|v| data[i + k] != v) {
+                    ok = false;
+                    break;
                 }
             }
             if ok {
@@ -182,7 +113,9 @@ impl Image {
         if rva + pat.len() > data.len() {
             return false;
         }
-        pat.iter().enumerate().all(|(k, pb)| pb.map_or(true, |v| data[rva + k] == v))
+        pat.iter()
+            .enumerate()
+            .all(|(k, pb)| pb.is_none_or(|v| data[rva + k] == v))
     }
 }
 

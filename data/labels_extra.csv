@@ -88,6 +88,7 @@ hash,kind,source,text
 1AF56593,combined,toros,Pegassi Toros
 1B0B0C83,model,bombora,S23 CCS
 1B2287A1,combined,tribike,Endurex Aerobike
+1BCF2921,model,jugular,Jugular
 1C09F715,model,swamp,Swamp Blaster
 1D4E18E2,model,rentalbus,Ônibus fretado
 1DE8947D,combined,lurepredator,Lure Predator L35P
@@ -148,6 +149,7 @@ hash,kind,source,text
 2EF89E46,model,sanchez,Sanchez
 2F03547B,model,buzzard,Buzzard
 2F043DA1,make,Whiffler,Whiffler
+30261540,model,tempesta,Tempesta
 308367B5,model,schafters,Schafter S
 30B83C28,combined,zion2,Übermacht APOC
 30D37F44,model,dump,Caminhão basculante
@@ -173,6 +175,7 @@ hash,kind,source,text
 377360E3,make,Fathom,Fathom
 381809F8,model,stanier55,Stanier (1955)
 382D92B7,combined,rancher,Declasse Rancher (1986)
+383E3797,model,toros,Toros
 38535C4C,model,flatdeck,Barco plataforma
 388872FF,make,Truffade,Truffade
 38B0FA0D,combined,riataclassic,Vapid Riata (1970)
@@ -288,8 +291,10 @@ hash,kind,source,text
 5DBBF4BA,model,telehandler,Manipulador telescópico TH42
 5E278718,make,Buckingham,Buckingham
 5F1CDE43,model,spritz,Spritz
+5F3A5BE2,model,tempesta,Tempesta
 5F677EC0,model,shasa,Shasa
 5F864125,combined,mammatus,Lapwing Mammatus
+5F9464CA,model,jubilee,Jubilee
 60BBFFAF,combined,shuttle,Vapid Shuttle
 60BC6183,make,Sirius,Sirius
 60D20B39,make,Granforma,Granforma
@@ -317,6 +322,7 @@ hash,kind,source,text
 65EC9656,model,seaenchantress,Sea Enchantress
 667D0C36,combined,emerus,Progen Emerus
 667E1AD0,model,cavalcade3,Cavalcade XL
+66A60AE5,model,banshee,Banshee
 6754F11C,combined,rhino,Hauners Tanque Rhino
 68141703,combined,guardiantx2,Vapid Guardian TX2
 6827CF72,model,stockade,Stockade (1999)
@@ -343,6 +349,7 @@ hash,kind,source,text
 705B85BD,make,Coil,Coil
 705F9089,make,Western,Western
 7074F39D,model,bulldozer,Trator de esteira
+70B62180,model,cypher,Cypher
 70CB15B3,model,guardiantx2,Guardian TX2
 729A76FE,combined,allander,Karin Allander
 737DAEC2,make,Willard,Willard
@@ -360,11 +367,14 @@ hash,kind,source,text
 7737E70B,combined,carbonrs,Nagasaki Carbon RS
 775B729A,combined,declasse500,Declasse Bobcat 500 (1955)
 77CC38C9,combined,phantom3,JoBuilt Phantom personalizado (1981)
+77FF1497,model,nightblade2,Nightblade
 780A94AF,combined,carbonrs,Nagasaki Carbon RS
 781FB053,combined,duster,Bottcher Duster
 78E22BB0,combined,sanchez,Maibatsu Sanchez
 794CB30C,model,esskey,Esskey
+79DE2E5C,model,nightblade2,Nightblade
 79E49649,combined,cypher,Übermacht Cypher
+7A068821,model,furia,Furia
 7A0C9E46,model,chino,Chino (1965)
 7A60A59D,combined,thrax,Truffade Thrax
 7A61B330,model,benson,Benson (1997)
@@ -472,6 +482,7 @@ A12F5EB3,combined,maverick,Buckingham Maverick
 A16B8DAD,combined,ambulance,Declasse Ambulância
 A25332DD,combined,firetruk2,MTL Pumper
 A28F5649,combined,youga2,Bravado Youga (1974)
+A2B0B1D7,model,jugular,Jugular
 A2E8FF9E,model,patriot3,Patriot (1992)
 A37FA31E,combined,bulldozer,HVY Trator de esteira
 A3D5D25F,combined,banshee,Bravado Banshee
@@ -558,6 +569,7 @@ B802DD46,model,rebel,Rebel (1984)
 B822A1AA,model,riot,Riot policial
 B8D2287F,make,Osprey,Osprey
 B8E2AE18,model,zion2,APOC
+B96CACEA,model,paragon,Paragon
 B98738F8,model,animus,Animus
 B9AB1496,model,reclaimerclassic,Reclaimer (1970)
 BA1A380D,model,lurepredator,L35P
@@ -601,6 +613,7 @@ CA3AACE3,combined,transgressor,Sirius Transgressor (1967)
 CA495705,model,dodo,Dodo
 CAC34113,model,asterope2,Asterope GZ
 CAF4EB67,combined,bus2,Whiffler ônibus
+CB454AE4,model,paragon,Paragon
 CB65C5C9,model,swamp,Swamp Blaster
 CB84DF29,model,ganado,Ganado (1970)
 CC891FEB,model,sungrazer,Sungrazer (1961)
@@ -627,9 +640,11 @@ D3E3D569,model,polmav,Maverick policial
 D425FE2C,make,Vapid,Vapid
 D44CF553,model,rancher,Rancher (1986)
 D4569B5A,combined,baller8,Gallivanter Baller ST-D
+D496E859,model,neon,Neon
 D4AE63D9,model,seasparrow,Sea Sparrow
 D4BEDE66,model,furrowtc2350,Furrow TC 2350
 D5270EA7,model,phantom3,Phantom personalizado (1981)
+D5909937,model,tempesta,Tempesta
 D5F56270,model,ganado,Ganado (1970)
 D7278283,model,emperor,Emperor (1985)
 D756460C,model,buccaneer,Buccaneer (1965)
@@ -655,6 +670,7 @@ DF2C3ED4,combined,biff,Cartright Biff
 DF9D1E88,combined,thrax,Truffade Thrax
 DFF0594C,model,caddy2,Carrinho de golfe (1982)
 E0011FC7,model,dominatorbuggy,Dominator Buggy (1967)
+E0BDB774,model,hellion,Hellion
 E1312110,combined,bombora,Bombora S23 CCS
 E1B7C320,model,montagne,Montagne
 E1FB33B6,combined,dinghy,Dingus Como
@@ -688,6 +704,7 @@ E8EE6CE3,model,allander,Allander
 E9805550,model,penumbra,Penumbra
 E9BFB74A,combined,vitello,Pegassi Vitello
 E9CA2331,combined,vitello,Pegassi Vitello
+EA61B00B,model,zorrusso,Zorrusso
 EA84C752,combined,marshall,Vapid Marshall
 EBC24DF2,model,swift,Swift
 EC9FC502,combined,speeder700gt,Speeder 700 GT
@@ -697,9 +714,11 @@ EDB3AEBD,model,greta,Greta
 EDD516C6,model,buffalo,Buffalo (2007)
 EE5B38D4,combined,lazer,Hauners P-996 LAZER
 EEA408F6,combined,benson,Interstate Benson (1997)
+EEF17F72,model,carbonizzare,Carbonizzare
 EF4E56BD,model,sandking_4dr,Sandking XL
 EF4F7189,combined,crake,Decker Crake
 EFB7D88F,combined,gauntlet5,Bravado Gauntlet personalizado (1969)
+F04FBD26,model,futo,Futo
 F05CF882,combined,nimbe,Nagasaki Nimbe
 F1030F87,combined,cargobob,Hauners Cargobob
 F1E183E3,combined,zombieb,Western Zombie Bobber
@@ -710,6 +729,7 @@ F3A5F200,model,caracara4x4,Caracara 4x4
 F45F3F3C,combined,mb210,JoBuilt MB2-10
 F55D2F7A,model,impaler6,Impaler (1980)
 F57463BB,model,bus2,Ônibus
+F578F9D4,model,dubsta,Dubsta
 F58270E3,model,buccaneer,Buccaneer (1965)
 F5E9B960,combined,mule,Maibatsu Mule
 F61364C4,combined,banshee,Bravado Banshee
@@ -734,9 +754,11 @@ FB7F4F4B,model,gresleyxt,Gresley XT
 FBCEA1B7,make,Principe,Principe
 FC30A2A8,model,stanierg2,Stanier G2
 FC3E5F4D,combined,schutzen,Benefactor Schutzen
+FC4E8C1A,model,vitello,Vitello
 FC878C91,model,sentinelclassic2,Sentinel (1985)
 FCFCB68B,model,cargobob,Cargobob
 FD0EF424,combined,seashark,Seashark Hydroblast
+FD967CDB,model,bandito,Bandito
 FDAEBF27,model,aleutian,Aleutian
 FDE424E7,combined,slamvan,Vapid Slamvan (1956)
 FE6D9E0B,model,dominatorbuggy,Dominator Buggy (1967)

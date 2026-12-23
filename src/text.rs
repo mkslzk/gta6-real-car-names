@@ -80,10 +80,12 @@ impl TextLabels {
     /// Points `label` at `words` (a NUL-terminated string kept alive by the
     /// caller). Returns true when the label was found and set. Calling it again
     /// for the same label swaps our words in place (language / format change).
+    /// A known slot is updated even when the label is not loaded right now, so
+    /// a later table reload keeps the new words.
     pub fn set(&self, label: u32, words: *const u8) -> bool {
         let mut state = self.state.lock().unwrap();
         let existing = state.iter().position(|s| s.label == label);
-        self.with_entry(
+        let applied = self.with_entry(
             label,
             |entry| {
                 unsafe {
@@ -104,7 +106,11 @@ impl TextLabels {
                 true
             },
             false,
-        )
+        );
+        if let Some(i) = existing.filter(|_| !applied) {
+            state[i].ours = words;
+        }
+        applied
     }
 
     /// Re-applies every override whose words the game replaced (table reload)
@@ -199,28 +205,38 @@ mod tests {
         };
 
         assert!(labels.set(label, FIRST.as_ptr()));
-        assert_eq!((*entry).words, FIRST.as_ptr());
+        assert_eq!(entry.words, FIRST.as_ptr());
 
         // keep() must not disable the slot and must re-apply after a table reload.
         labels.keep();
-        (*entry).words = GAME.as_ptr();
+        entry.words = GAME.as_ptr();
         labels.keep();
-        assert_eq!((*entry).words, FIRST.as_ptr());
+        assert_eq!(entry.words, FIRST.as_ptr());
         labels.keep();
-        (*entry).words = GAME.as_ptr();
+        entry.words = GAME.as_ptr();
         labels.keep();
-        assert_eq!((*entry).words, FIRST.as_ptr());
+        assert_eq!(entry.words, FIRST.as_ptr());
 
         // A language or format change points the same label at new words.
         assert!(labels.set(label, SECOND.as_ptr()));
-        assert_eq!((*entry).words, SECOND.as_ptr());
-        (*entry).words = GAME.as_ptr();
+        assert_eq!(entry.words, SECOND.as_ptr());
+        entry.words = GAME.as_ptr();
         labels.keep();
-        assert_eq!((*entry).words, SECOND.as_ptr());
+        assert_eq!(entry.words, SECOND.as_ptr());
+
+        // A switch while the label is not loaded updates the slot too, so a
+        // table reload afterwards does not bring the old words back.
+        entry.words = GAME.as_ptr();
+        LABEL.store(0, Ordering::SeqCst);
+        assert!(!labels.set(label, FIRST.as_ptr()));
+        LABEL.store(label, Ordering::SeqCst);
+        assert_eq!(entry.words, GAME.as_ptr());
+        labels.keep();
+        assert_eq!(entry.words, FIRST.as_ptr());
 
         // restore_all() puts the game's own words back.
         labels.restore_all();
-        assert_eq!((*entry).words, GAME.as_ptr());
+        assert_eq!(entry.words, GAME.as_ptr());
 
         ENTRY_ADDR.store(0, Ordering::SeqCst);
         LABEL.store(0, Ordering::SeqCst);

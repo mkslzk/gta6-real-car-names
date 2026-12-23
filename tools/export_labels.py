@@ -8,7 +8,9 @@ independent, so the same hashes carry the English/German/Portuguese names too.
 Single-word matches are only accepted for hashes the vehicle table lists as a
 vehicle's own label (`label` / `make_label` in vehicles_full.tsv). Generic UI
 words ("como", "Ônibus", "Caiaque", "Shuttle", ...) would otherwise be renamed
-to a car name.
+to a car name. Models with no pt-BR model text take their bare label from the
+model part of the English in-game name (e.g. "Tempesta"); those labels never
+match a vehicle-table hash, so all text hashes of that bare name are used.
 Run once after changing data/makes.csv or data/models.csv.
 """
 import csv
@@ -47,11 +49,12 @@ for v in veh:
             confirmed.add(h)
 
 
-def match_hashes(n: str) -> list[str]:
+def match_hashes(n: str, allow_single: bool = False) -> list[str]:
     """Hashes whose text normalizes to n. A single word only counts when the
-    vehicle table confirms it as a vehicle label."""
+    vehicle table confirms it as a vehicle label, unless allow_single is set
+    (bare model-name labels of models without a pt-BR model text)."""
     hits = texts.get(n, [])
-    if " " in n:
+    if " " in n or allow_single:
         return hits
     return [h for h in hits if h in confirmed]
 
@@ -107,14 +110,15 @@ for model in models:
     if not canon:
         continue
     names = set()
-    if v["pt_text"].strip():
-        names.add(norm(v["pt_text"]))
-    else:
+    bare_fallback = not v["pt_text"].strip()
+    if bare_fallback:
         mp = model_part(v)
         if mp:
             names.add(norm(mp))
+    else:
+        names.add(norm(v["pt_text"]))
     for n in names:
-        for h in match_hashes(n):
+        for h in match_hashes(n, allow_single=bare_fallback):
             model_cand.setdefault(int(h, 16), {})[model] = canon
 for h, cand in model_cand.items():
     if len(set(cand.values())) == 1:

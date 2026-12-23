@@ -247,7 +247,9 @@ impl RealCarNames {
 impl NativeMod for RealCarNames {
     fn init(host: Host) -> Result<Self, String> {
         let _ = LOG_HOST.set(host);
-        let img = pe::find_image().ok_or("title image not found in this process")?;
+        let img = pe::find_image(&host).ok_or(
+            "title image not found or unsupported build (size/timestamp mismatch)",
+        )?;
         let hooks = pe::resolve_text_hooks(&img)?;
         log(
             LogLevel::Info,
@@ -413,7 +415,7 @@ impl NativeMod for RealCarNames {
                         missing.join(" ")
                     ),
                 );
-            } else if st.tries % 50 == 0 && st.tries < 300 {
+            } else if st.tries.is_multiple_of(50) && st.tries < 300 {
                 log(
                     LogLevel::Info,
                     &format!(

@@ -12,7 +12,7 @@ Replaces the fictional vehicle **make** and **model** names of the title with th
 | Progen Emerus | **McLaren Senna (2018)** |
 | Pfister Comet S2 | **Porsche 911 Turbo S Cabriolet (992, 2019)** |
 | Vapid Dominator | **Ford Mustang (S550, 2015)** |
-| … | 55 makes, 256 models, **743 text labels** |
+| … | 55 makes, 256 models, **765 text labels** |
 
 It changes the names everywhere the title shows them as text labels: the vehicle catalog (combined "Make Model" labels), the vehicle scanner, garage lists and HUD prompts.
 
@@ -46,25 +46,25 @@ In PengVIn: **Mods → Sources → add** `https://github.com/mkslzk/gta6-real-ca
 
 ### From the release ZIP
 
-1. Download `real-car-names-v0.1.0.zip` from [Releases](../../releases/latest).
+1. Download `real-car-names-v0.1.1.zip` from [Releases](../../releases/latest).
 2. Extract the `real-car-names` folder into `~/.local/share/PengVIn/mods/`.
 3. Switch **Real Car Names** on in the Launcher → Mods page.
 
-No configuration needed. The mod log (`~/.local/share/PengVIn/mods/.pengvin/logs/gta6-real-car-names.log`) shows:
+No configuration needed. The mod log (`~/.local/share/PengVIn/mods/.pengvin/logs/real-car-names.log`) shows:
 
 ```
 image at 0x140000000, text hooks resolved
-743 labels wanted (743 built-in, 0 from overrides.txt)
-done, all 743 labels set (language en, format Make + Model (type, year))
+765 labels wanted (765 built-in, 0 from overrides.txt)
+done, all 765 labels set (language en, format Make + Model (type, year))
 ```
 
-The table carries 743 labels: 56 make, 366 model and 321 combined "Make Model" labels. Single-word text matches are accepted only for hashes the vehicle table itself names (`label` / `make_label`), so generic interface words keep their text. 68 labels the running title never resolves are skipped.
+The table carries 765 labels: 56 make, 388 model and 321 combined "Make Model" labels. Single-word text matches are accepted only for hashes the vehicle table itself names (`label` / `make_label`); models without a pt-BR model text also keep their bare model-name labels (e.g. `Tempesta`), so generic interface words still keep their text. 68 hashes the running title never resolves are left out of the table.
 
 ## How it works
 
 Vehicle names in the title are **text labels**: a label hash points to a text entry `{ vtable, words }`, and the UI reads `words` each time it shows the name. The mod does exactly what VISE's `_SET_TEXT_LABEL` does, just itself:
 
-- finds the mapped 1.0.2.1 image (PE base `0x140000000`, header/size/timestamp checked) from `/proc/self/maps` (device mappings skipped),
+- takes the loaded 1.0.2.1 image base, size and PE timestamp from the PengVIn host (`title_base`, `title_image_size`, `title_timestamp`) and checks size and timestamp against the 1.0.2.1 image,
 - resolves the text-label functions from the 1.0.2.1 patterns (`exists`, `lock`, `unlock`, `words_of`, `find_entry`, `get_words` — the same steps VISE's profile uses; the `E8` call opcodes are verified),
 - on the title's **script thread** (its `tick`, where the game's TEB/`gs:` is valid): looks each label up with the game's own `find_entry` under its text lock and points `words` at our copy,
 - re-applies them once a second if the game reloads its tables,
@@ -95,7 +95,7 @@ Add your own lines (one `in-game name = real name` per line, `#` comments), save
 - Overrides beat the built-in table; unknown left sides are logged (`overrides.txt: N unknown names ignored`).
 - Stored in the mod's data directory, so mod updates do not overwrite them.
 
-## Limits (v0.1.0)
+## Limits (v0.1.1)
 
 - **Buckingham** is both a car and an aircraft make in the title; its label maps to **Rolls-Royce**, so helicopters and jets from that make read "Rolls-Royce …" too (the Jubilee and Windsor Drop model labels are covered: Cullinan, Dawn).
 - Boats, aircraft, trains, trailers and industrial vehicles: makes are mapped where known, model names are left alone.
